@@ -104,6 +104,7 @@ h3{font-size:1rem;margin:14px 0 10px;font-family:"Bricolage Grotesque",sans-seri
 <section class="sum" id="sum"></section>
 <section class="hero" id="hero"></section>
 <section class="card"><h2 id="ch"></h2><div class="chart" id="chart"></div></section>
+<section class="card" id="gn"></section>
 <section class="card" id="dt" hidden></section>
 <section class="card"><div class="tabs" id="tabs"></div><ol id="list"></ol></section>
 </div>
@@ -172,6 +173,7 @@ function render(){
   const c=$('#ct').value,pl=$('#by').value==='pl',n=+$('#n').value,min=$('#sk').checked?3e4:0,ys=sel.y,mm=sel.m;
   const S={},C={};for(const x in N){S[x]=new Float64Array(N[x].length);C[x]=new Float64Array(N[x].length)}
   const mode=ys.size===1?(mm.size===1?'d':'m'):'y',y1=[...ys][0],B=new Map(),len=R.y.length;
+  const ag=G.size?N.a.map(a=>{const g=a[1]?null:G.get(a[0]);return g&&g.length?g:null}):null,GS=new Map,GB=new Map;let kn=0;
   let tot=0,cnt=0;
   for(let i=0;i<len;i++){
     const ms=R.ms[i];
@@ -179,6 +181,7 @@ function render(){
     const p=ms/LEN[R.t[i]]||0;tot+=ms;cnt+=p;
     for(const x of ['t','a','l']){const j=R[x][i];if(j>=0){S[x][j]+=ms;C[x][j]+=p}}
     const b=mode==='y'?R.y[i]:mode==='m'?R.m[i]:R.d[i];B.set(b,(B.get(b)||0)+ms);
+    if(ag){const g=ag[R.a[i]];if(g){kn+=ms;const w=ms/g.length;let m=GB.get(b);if(!m)GB.set(b,m=new Map);for(const q of g){GS.set(q,(GS.get(q)||0)+w);m.set(q,(m.get(q)||0)+w)}}}
   }
   const top=x=>{const o=[];for(let i=0;i<S[x].length;i++)if(C[x][i]>0)o.push(i);return o.sort((p,q)=>pl?C[x][q]-C[x][p]:S[x][q]-S[x][p])};
   const T={t:top('t'),a:top('a'),l:top('l')};
@@ -210,6 +213,7 @@ function render(){
   ch.onclick=e=>{const b=e.target.closest('.bar');if(!b||mode==='d')return;
     const s=mode==='y'?sel.y:sel.m;s.clear();s.add(+b.dataset.k);chips();render();$('#ch').scrollIntoView({behavior:'smooth'})};
 
+  gcard(GS,GB,keys,mode,kn,tot,n);
   if(c==='p'&&tab==='l')tab='t';
   $('#tabs').innerHTML=['t','l','a'].filter(x=>!(x==='l'&&c==='p')).map(x=>`<button aria-pressed="${tab===x}" data-x="${x}">${esc(many[ix[x]])}</button>`).join('');
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.x;render()}};
@@ -252,6 +256,67 @@ const go=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;const r=e.target.clos
 for(const s of ['#hero','#list','#dt']){$(s).addEventListener('click',go);$(s).addEventListener('keydown',go)}
 $('#dt').addEventListener('click',e=>{if(e.target.id==='cl'){dt=null;detail()}});
 $('#rs').addEventListener('click',()=>{sel.y.clear();sel.m.clear();$('#ct').value='m';$('#by').value='ms';$('#n').value='10';$('#sk').checked=false;tab='t';dt=null;chips();if(R.y.length)render();scrollTo({top:0,behavior:'smooth'})});
+// ---- Genres: looked up once from MusicBrainz, saved in genres.json (artist name -> genres)
+let G=new Map,busy=false,GMSG='';
+const JUNK=/^(seen live|favou?rites?|albums i own)$/i,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esq=s=>s.replace(/([+\-&|!(){}\[\]^"~*?:\\\/])/g,'\\$1');
+const paint=()=>{const e=$('#gs');if(e)e.textContent=GMSG};
+const save=()=>{try{localStorage.setItem('genres',JSON.stringify(Object.fromEntries(G)))}catch{}};
+async function mb(name){
+  const u='https://musicbrainz.org/ws/2/artist/?fmt=json&limit=3&query='+encodeURIComponent('artist:"'+esq(name)+'"');
+  for(let t=0;t<3;t++){
+    const r=await fetch(u);
+    if(r.status===503||r.status===429){await sleep(3000);continue}
+    if(!r.ok)throw new Error('MusicBrainz returned '+r.status);
+    const hit=((await r.json()).artists||[]).find(x=>x.score>=90&&x.name.toLowerCase()===name.toLowerCase());
+    return hit?(hit.tags||[]).filter(g=>g.count>0&&!JUNK.test(g.name)).sort((p,q)=>q.count-p.count).slice(0,3).map(g=>g.name.toLowerCase()):[];
+  }
+  throw new Error('MusicBrainz is busy. Try again later.');
+}
+async function lookup(){
+  if(busy){busy=false;return}
+  if(!R.y.length)return;
+  const ms=new Float64Array(N.a.length);let T=0;
+  for(let i=0;i<R.y.length;i++)if(!R.k[i]){ms[R.a[i]]+=R.ms[i];T+=R.ms[i]}
+  const ord=[];for(let i=0;i<ms.length;i++)if(ms[i]>0&&!N.a[i][1])ord.push(i);
+  ord.sort((p,q)=>ms[q]-ms[p]);
+  const todo=[];let cum=0;
+  for(const i of ord){if(cum/T>=.9)break;cum+=ms[i];if(!G.has(N.a[i][0]))todo.push(N.a[i][0])}
+  if(!todo.length){GMSG='Every artist covering 90% of your listening is already looked up.';render();return}
+  busy=true;GMSG='Starting…';render();
+  for(let k=0;k<todo.length&&busy;k++){
+    GMSG=`Looking up ${k+1} of ${todo.length}: ${todo[k]}`;paint();
+    try{G.set(todo[k],await mb(todo[k]))}catch(e){GMSG='Stopped: '+e.message;busy=false;break}
+    if(k%10===9)save();
+    await sleep(1100);
+  }
+  if(busy)GMSG='Done. Download genres.json and add it to your repo.';
+  busy=false;save();render();
+}
+function dl(){
+  const b=new Blob([JSON.stringify(Object.fromEntries([...G].sort((a,b)=>a[0].localeCompare(b[0]))),null,1)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='genres.json';a.click();
+}
+function gcard(GS,GB,keys,mode,kn,tot,n){
+  const o=[...GS].sort((a,b)=>b[1]-a[1]);let h='<h2>Genres</h2>';
+  if(!G.size)h+='<p class="sub">No genre data yet. Use Look up genres below.</p>';
+  else if(!o.length)h+='<p class="sub">No genre data for this selection.</p>';
+  else{
+    h+=`<p class="sub">Known for ${tot?Math.round(kn/tot*100):0}% of listening time here. Each artist’s time is split across its top tags.</p><ol style="margin-top:12px">`
+      +o.slice(0,n).map((e,i)=>row(i+1,e[0],'',H(e[1]),Math.round(e[1]/kn*100)+'%','',`<div class="k"><i style="width:${e[1]/o[0][1]*100}%"></i></div>`)).join('')+'</ol>';
+    if(mode!=='d')h+=`<h3>Top genre by ${mode==='y'?'year':'month'}</h3><div class="dg">`+keys.map(k=>{
+      const m=GB.get(k),t=m&&[...m].sort((a,b)=>b[1]-a[1])[0];
+      return`<div><small>${mode==='m'?MN[k].slice(0,3):k}</small><b>${t?esc(t[0]):'—'}</b></div>`}).join('')+'</div>';
+  }
+  h+=`<div class="tabs" style="margin:14px 0 6px"><button class="pill" id="gb">${busy?'Stop':'Look up genres'}</button><button class="pill" id="gd">Download genres.json</button></div><p class="sub" id="gs">${esc(GMSG)}</p>`;
+  $('#gn').innerHTML=h;
+}
+$('#gn').addEventListener('click',e=>{if(e.target.id==='gb')lookup();if(e.target.id==='gd')dl()});
+(async()=>{
+  try{const r=await fetch('genres.json');if(r.ok)for(const[k,v]of Object.entries(await r.json()))G.set(k,v)}catch{}
+  try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem('genres')||'{}')))if(!G.has(k))G.set(k,v)}catch{}
+  if(R.y.length)render();
+})();
 $('#file').addEventListener('change',e=>{load([...e.target.files]);e.target.value=''});
 const up=$('#up');
 ['dragenter','dragover'].forEach(t=>up.addEventListener(t,e=>{e.preventDefault();up.classList.add('over')}));

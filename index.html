@@ -18,26 +18,25 @@
 <!-- Web App Manifest -->
 <link rel="manifest" href="./favicon/site.webmanifest?v=2">
 <meta name="theme-color" content="#ffffff">
-  
 <style>
 :root{--bg:#eeedf6;--card:#fff;--ink:#17143a;--mute:#66648a;--line:#d9d6ec;--acc:#3a35e8;--soft:#dcdaff;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d1f;--card:#17152e;--ink:#eceaff;--mute:#9795bd;--line:#2a2750;--acc:#8c88ff;--soft:#2b2870;--on:#0e0d1f;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0e0d1f;--card:#17152e;--ink:#eceaff;--mute:#9795bd;--line:#2a2750;--acc:#8c88ff;--soft:#2b2870;--on:#0e0d1f;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:980px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:14px}
+body{-webkit-text-size-adjust:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 h1,h2,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif}
 h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1;margin:12px 0 4px;font-weight:800;letter-spacing:-.03em}
 h2{font-size:1.15rem;margin:0 0 12px;font-weight:800}
 .sub{margin:0;color:var(--mute);max-width:60ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .drop label{display:grid;gap:4px;cursor:pointer;text-align:center;padding:18px;border:2px dashed var(--line);border-radius:10px}
 .drop.over label,.drop label:hover{border-color:var(--acc);background:var(--soft)}
 .drop b{color:var(--acc);font-size:1.05rem}
 .drop span,#st{color:var(--mute);font-size:.9rem}
 #st{margin:10px 0 0;text-align:center}
-.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;align-items:end}
 .ctl label{display:grid;gap:4px;font-size:.85rem;color:var(--mute)}
 select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 8px;width:100%}
 .chk{grid-auto-flow:column;justify-content:start;align-items:center;gap:8px!important;padding-bottom:10px}
@@ -45,7 +44,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var
 .sum div{padding:2px 0 2px 12px;border-left:3px solid var(--acc)}
 .sum .big{font-size:1.8rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .sum small,.v small,.nm small{display:block;color:var(--mute);font-size:.85rem}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
 .hero .card{background:var(--acc);color:var(--on);border:0}
 .hero small{opacity:.8}
 .hero .big{font-size:1.5rem;font-weight:800;line-height:1.15;margin:4px 0;overflow-wrap:anywhere}
@@ -61,7 +60,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var
 .tabs button,.pill{font:inherit;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-li{display:grid;grid-template-columns:2rem 1fr auto;gap:8px;align-items:start}
+li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:8px;align-items:start}
 .r{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--mute)}
 .nm b{overflow-wrap:anywhere}
 .nm .k{height:5px;background:var(--soft);border-radius:3px;margin-top:5px}
@@ -72,14 +71,15 @@ button:focus-visible,select:focus-visible,label:focus-within{outline:2px solid v
 .pill{white-space:nowrap}
 .grp{grid-column:1/-1;display:grid;gap:6px}.grp small{color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips .pill{padding:5px 11px}
-#app{display:grid;gap:14px}#app[hidden]{display:none}
+#app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}#app[hidden]{display:none}
 [data-j]{cursor:pointer}li[data-j]:hover b{color:var(--acc)}.hero .card[data-j]:hover{filter:brightness(1.08)}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.dh h2{font-size:1.6rem;margin:2px 0}.dh small,.dg small{display:block;color:var(--mute);font-size:.85rem}
+.dh h2{font-size:1.6rem;margin:2px 0;overflow-wrap:anywhere}.dh>div,.top h1{min-width:0}.dh small,.dg small{display:block;color:var(--mute);font-size:.85rem}
 .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
 .dg div{border-left:3px solid var(--acc);padding-left:10px}
-.dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
 h3{font-size:1rem;margin:14px 0 10px;font-family:"Bricolage Grotesque",sans-serif}
+@media(max-width:480px){main{padding:14px 12px 40px}.card{padding:12px}.sum .big{font-size:1.5rem}.dh h2{font-size:1.35rem}.v{font-size:.9rem}li{grid-template-columns:1.7rem minmax(0,1fr) auto}.chart{height:190px}}
 </style>
 </head>
 <body>
@@ -153,7 +153,7 @@ async function load(list){
   $('#app').hidden=false;render();
 }
 
-let YS=[],LEN=null,dt=null;const sel={y:new Set,m:new Set},ix={t:0,l:1,a:2};
+let YS=[],LEN=null,dt=null,WHEN='all time';const sel={y:new Set,m:new Set},ix={t:0,l:1,a:2};
 const fm=v=>Number(v.toFixed(1)).toLocaleString();
 const fl=ms=>{const s=Math.round(ms/1e3);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const fd=t=>new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
@@ -184,7 +184,7 @@ function render(){
   const one={m:['Song','Album','Artist'],p:['Episode','','Show'],a:['Song or episode','Album','Artist or show']}[c];
   const many={m:['Songs','Albums','Artists'],p:['Episodes','','Shows'],a:['Songs & episodes','Albums','Artists & shows']}[c];
   const lst=(s,f)=>s.size>3?s.size+' '+f:[...s].sort((a,b)=>a-b).map(v=>f==='years'?v:MN[v].slice(0,3)).join(', ');
-  const when=[lst(mm,'months'),lst(ys,'years')].filter(Boolean).join(' ')||'all time';
+  const when=[lst(mm,'months'),lst(ys,'years')].filter(Boolean).join(' ')||'all time';WHEN=when;
 
   $('#sum').innerHTML=[[H(tot),'Time listened'+(tot>=864e5?` (${(tot/864e5).toFixed(1)} days)`:'')],[Math.round(cnt).toLocaleString(),'Plays'],
     [T.t.length.toLocaleString(),'Different '+many[0].toLowerCase()],[T.a.length.toLocaleString(),'Different '+many[2].toLowerCase()]]
@@ -226,17 +226,17 @@ function detail(){
   const [x,j]=dt,pl=$('#by').value==='pl',n=+$('#n').value;
   let a=Infinity,z=0,tot=0,pc=0;const mo=new Map,dy=new Map,tr=new Map,len=R.y.length;
   for(let i=0;i<len;i++){
-    if(R[x][i]!==j)continue;
+    if(R[x][i]!==j||(sel.y.size&&!sel.y.has(R.y[i]))||(sel.m.size&&!sel.m.has(R.m[i])))continue;
     const ms=R.ms[i],t=R.ts[i],k=R.t[i],km=R.y[i]*12+R.m[i],kd=km*40+R.d[i];
     if(ms>=3e4){if(t<a)a=t;if(t>z)z=t}
     tot+=ms;pc+=ms/LEN[k]||0;
     mo.set(km,(mo.get(km)||0)+ms);dy.set(kd,(dy.get(kd)||0)+ms);tr.set(k,(tr.get(k)||0)+ms);
   }
-  const pk=(m,f)=>[...m].sort((p,q)=>q[1]-p[1]).slice(0,3).map((e,i)=>row('#'+(i+1),f(e[0]),'',H(e[1]),'')).join('');
+  const pk=(m,f)=>[...m].sort((p,q)=>q[1]-p[1]).slice(0,3).map((e,i)=>row('#'+(i+1),f(e[0]),'',H(e[1]),'')).join('')||'<li>No plays in this range.</li>';
   const fmo=k=>MN[k%12]+' '+Math.floor(k/12),fdy=k=>{const km=Math.floor(k/40);return fd(new Date(Math.floor(km/12),km%12,k%40))};
   const tp=[...tr].map(e=>[e[0],e[1],e[1]/LEN[e[0]]||0]).sort((p,q)=>pl?q[2]-p[2]:q[1]-p[1]).slice(0,n)
     .map((e,i)=>row('#'+(i+1),N.t[e[0]][0],'',pl?fm(e[2])+' plays':H(e[1]),pl?H(e[1]):fm(e[2])+' plays',`tabindex="0" data-x="t" data-j="${e[0]}"`)).join('');
-  box.innerHTML=`<div class="dh"><div><small>${{t:'Song',a:'Artist',l:'Album'}[x]}</small><h2>${esc(N[x][j][0])}</h2><small>${esc(N[x][j][1])}</small></div><button class="pill" id="cl">Close</button></div>
+  box.innerHTML=`<div class="dh"><div><small>${{t:'Song',a:'Artist',l:'Album'}[x]} · ${esc(WHEN)}</small><h2>${esc(N[x][j][0])}</h2><small>${esc(N[x][j][1])}</small></div><button class="pill" id="cl">Close</button></div>
 <div class="dg"><div><small>First listened</small><b>${a<Infinity?fd(a):'—'}</b></div><div><small>Last listened</small><b>${z?fd(z):'—'}</b></div><div><small>Total time</small><b>${H(tot)}</b></div><div><small>Plays</small><b>${fm(pc)}</b></div>${x==='t'?`<div><small>Length (estimated)</small><b>${fl(LEN[j])}</b></div>`:''}</div>
 <div class="dc"><div><h3>Peak months</h3><ol>${pk(mo,fmo)}</ol></div><div><h3>Peak days</h3><ol>${pk(dy,fdy)}</ol></div></div>
 ${x==='t'?'':`<h3>Top tracks</h3><ol>${tp}</ol>`}`;

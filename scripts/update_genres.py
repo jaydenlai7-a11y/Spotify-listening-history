@@ -5,6 +5,10 @@ UA = "SpotifyListeningHistory/1.0 (https://github.com/jaydenlai7-a11y/Spotify-li
 JUNK = re.compile(r"^(seen live|favou?rites?|albums i own)$", re.I)
 
 
+class Transient(Exception):
+    pass
+
+
 def load(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -24,23 +28,29 @@ def esc(s):
     return re.sub(r'([+\-&|!(){}\[\]^"~*?:\\/])', r"\\\1", s)
 
 
+def fetch(req):
+    for attempt in range(6):
+        wait = min(10 * 2 ** attempt, 120)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500:
+                raise
+            ra = e.headers.get("Retry-After")
+            if ra and ra.isdigit():
+                wait = max(wait, int(ra))
+            print(f"  HTTP {e.code}, waiting {wait}s (attempt {attempt + 1}/6)", flush=True)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            print(f"  network error: {e}, waiting {wait}s (attempt {attempt + 1}/6)", flush=True)
+        time.sleep(wait)
+    raise RuntimeError("MusicBrainz kept failing")
+
+
 def lookup(name):
     q = urllib.parse.urlencode({"fmt": "json", "limit": 3, "query": 'artist:"%s"' % esc(name)})
     req = urllib.request.Request("https://musicbrainz.org/ws/2/artist/?" + q, headers={"User-Agent": UA})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                artists = json.load(r).get("artists", [])
-            break
-        except urllib.error.HTTPError as e:
-            if e.code in (429, 503):
-                time.sleep(5 * (attempt + 1))
-                continue
-            raise
-        except urllib.error.URLError:
-            time.sleep(5)
-    else:
-        raise RuntimeError("MusicBrainz kept failing")
+    artists = fetch(req).get("artists", [])
     hit = next((a for a in artists if a.get("score", 0) >= 90 and a["name"].lower() == name.lower()), None)
     if not hit:
         return []
@@ -53,18 +63,23 @@ def main():
     artists = load("artists.json", [])
     genres = load("genres.json", {})
     todo = [a for a in artists if a not in genres]
-    print(f"{len(todo)} artists to look up ({len(genres)} already known)")
-    try:
-        for i, name in enumerate(todo, 1):
+    print(f"{len(todo)} artists to look up ({len(genres)} already known)", flush=True)
+    fails = 0
+    for i, name in enumerate(todo, 1):
+        try:
             genres[name] = lookup(name)
-            print(f"[{i}/{len(todo)}] {name}: {genres[name]}")
-            if i % 25 == 0:
+            fails = 0
+            print(f"[{i}/{len(todo)}] {name}: {genres[name]}", flush=True)
+        except Exception as e:
+            fails += 1
+            print(f"[{i}/{len(todo)}] {name}: FAILED ({e})", flush=True)
+            if fails >= 3:
+                print("Three failures in a row. Stopping; progress is saved, run again later.", flush=True)
                 save("genres.json", genres)
-            time.sleep(1.1)
-    except Exception as e:
-        print("Stopped:", e)
-        save("genres.json", genres)
-        sys.exit(1)
+                sys.exit(1)
+        if i % 25 == 0:
+            save("genres.json", genres)
+        time.sleep(1.1)
     save("genres.json", genres)
     print("Done")
 

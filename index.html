@@ -297,13 +297,18 @@ function dl(){
   const b=new Blob([JSON.stringify(Object.fromEntries([...G].sort((a,b)=>a[0].localeCompare(b[0]))),null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='genres.json';a.click();
 }
-function dla(){ // ranked artist names covering ~90% of music listening time, for the GitHub workflow
+async function dla(){ // ranked artist names covering ~90% of music listening time, for the GitHub workflow
   const ms=new Float64Array(N.a.length);let T=0;
   for(let i=0;i<R.y.length;i++)if(!R.k[i]){ms[R.a[i]]+=R.ms[i];T+=R.ms[i]}
   const ord=[];for(let i=0;i<ms.length;i++)if(ms[i]>0&&!N.a[i][1])ord.push(i);
   ord.sort((p,q)=>ms[q]-ms[p]);
   const out=[];let cum=0;for(const i of ord){if(cum/T>=.9)break;cum+=ms[i];out.push(N.a[i][0])}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='artists.json';a.click();
+  let old=[];
+  try{const r=await fetch('artists.json?t='+Date.now());if(r.ok){const j=await r.json();if(Array.isArray(j))old=j}}catch{}
+  const os=new Set(old),have=new Set(out),all=[...out,...old.filter(x=>!have.has(x))],fresh=out.filter(x=>!os.has(x)).length;
+  GMSG=old.length?`Combined list: ${all.length} artists (${fresh} new from this upload, ${all.length-out.length} only in the existing artists.json).`:'No existing artists.json found on this site, so the list only has artists from this upload.';
+  paint();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all,null,1)],{type:'application/json'}));a.download='artists.json';a.click();
 }
 function gcard(GS,GB,keys,mode,kn,tot,n){
   const o=[...GS].sort((a,b)=>b[1]-a[1]);let h='<h2>Genres</h2>';

@@ -297,6 +297,14 @@ function dl(){
   const b=new Blob([JSON.stringify(Object.fromEntries([...G].sort((a,b)=>a[0].localeCompare(b[0]))),null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='genres.json';a.click();
 }
+function dla(){ // ranked artist names covering ~90% of music listening time, for the GitHub workflow
+  const ms=new Float64Array(N.a.length);let T=0;
+  for(let i=0;i<R.y.length;i++)if(!R.k[i]){ms[R.a[i]]+=R.ms[i];T+=R.ms[i]}
+  const ord=[];for(let i=0;i<ms.length;i++)if(ms[i]>0&&!N.a[i][1])ord.push(i);
+  ord.sort((p,q)=>ms[q]-ms[p]);
+  const out=[];let cum=0;for(const i of ord){if(cum/T>=.9)break;cum+=ms[i];out.push(N.a[i][0])}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='artists.json';a.click();
+}
 function gcard(GS,GB,keys,mode,kn,tot,n){
   const o=[...GS].sort((a,b)=>b[1]-a[1]);let h='<h2>Genres</h2>';
   if(!G.size)h+='<p class="sub">No genre data yet. Use Look up genres below.</p>';
@@ -308,10 +316,10 @@ function gcard(GS,GB,keys,mode,kn,tot,n){
       const m=GB.get(k),t=m&&[...m].sort((a,b)=>b[1]-a[1])[0];
       return`<div><small>${mode==='m'?MN[k].slice(0,3):k}</small><b>${t?esc(t[0]):'—'}</b></div>`}).join('')+'</div>';
   }
-  h+=`<div class="tabs" style="margin:14px 0 6px"><button class="pill" id="gb">${busy?'Stop':'Look up genres'}</button><button class="pill" id="gd">Download genres.json</button></div><p class="sub" id="gs">${esc(GMSG)}</p>`;
+  h+=`<div class="tabs" style="margin:14px 0 6px"><button class="pill" id="gb">${busy?'Stop':'Look up genres'}</button><button class="pill" id="gd">Download genres.json</button><button class="pill" id="ga">Download artists.json</button></div><p class="sub" id="gs">${esc(GMSG)}</p>`;
   $('#gn').innerHTML=h;
 }
-$('#gn').addEventListener('click',e=>{if(e.target.id==='gb')lookup();if(e.target.id==='gd')dl()});
+$('#gn').addEventListener('click',e=>{if(e.target.id==='gb')lookup();if(e.target.id==='gd')dl();if(e.target.id==='ga')dla()});
 (async()=>{
   try{const r=await fetch('genres.json');if(r.ok)for(const[k,v]of Object.entries(await r.json()))G.set(k,v)}catch{}
   try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem('genres')||'{}')))if(!G.has(k))G.set(k,v)}catch{}

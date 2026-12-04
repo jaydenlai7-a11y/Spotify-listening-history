@@ -14,6 +14,11 @@
   "pop",
   "trap"
  ],
+ "3LAU": [
+  "progressive house",
+  "electro house",
+  "electronic"
+ ],
  "5 Seconds of Summer": [
   "pop rock",
   "pop punk",
@@ -24,6 +29,12 @@
   "label as artist",
   "r&b"
  ],
+ "A Great Big World": [
+  "pop",
+  "indie pop",
+  "pop rock"
+ ],
+ "A$AP Ferg": [],
  "Aaron Shust": [
   "contemporary christian",
   "christian",
@@ -35,6 +46,8 @@
   "disco",
   "europop"
  ],
+ "Adam Hicks": [],
+ "Adam Turley": [],
  "Adele": [
   "pop",
   "soul",
@@ -50,6 +63,11 @@
   "pop",
   "indie pop",
   "2010s"
+ ],
+ "AKMU": [
+  "k-pop",
+  "indie pop",
+  "co-ed"
  ],
  "Alan Walker": [
   "electronic",
@@ -71,6 +89,7 @@
   "electro house",
   "edm"
  ],
+ "Alex & Sierra": [],
  "Alexander 23": [
   "bedroom pop",
   "pop",
@@ -81,24 +100,51 @@
   "adult contemporary",
   "2020s"
  ],
+ "Alexandra Shipp": [],
  "Alicia Keys": [
   "r&b",
   "contemporary r&b",
   "soul"
  ],
+ "Alina Baraz": [
+  "pop",
+  "r&b",
+  "electronic"
+ ],
  "All Sons & Daughters": [],
+ "All Time Low": [
+  "pop punk",
+  "power pop",
+  "alternative rock"
+ ],
+ "Aly & AJ": [
+  "pop",
+  "pop rock",
+  "dance-pop"
+ ],
+ "Amanda Seyfried": [],
  "Aminé": [
   "hip hop",
   "pop",
   "pop rap"
  ],
+ "Amy Adams": [],
  "Andrew Garfield": [],
  "Andy Grammer": [
   "pop",
   "pop rock",
   "funk"
  ],
+ "Anna Kendrick": [
+  "actress",
+  "us"
+ ],
  "Anne-Marie": [],
+ "Anson Seabra": [
+  "pop",
+  "singer-songwriter"
+ ],
+ "Ant Saunders": [],
  "Anthem Lights": [
   "wip"
  ],
@@ -112,6 +158,7 @@
  ],
  "ARMNHMR": [],
  "Ascend The Hill": [],
+ "Ascent Project": [],
  "Ashe": [
   "pop",
   "indie folk"
@@ -121,12 +168,19 @@
   "contemporary christian",
   "praise & worship"
  ],
+ "Auli'i Cravalho": [],
+ "Austin Mahone": [
+  "pop",
+  "teen pop",
+  "contemporary r&b"
+ ],
  "Austin Stone Worship": [],
  "Ava Max": [
   "pop",
   "dance",
   "electropop"
  ],
+ "Avery Lynch": [],
  "Avicii": [
   "progressive house",
   "edm",
@@ -137,6 +191,7 @@
   "alternative rock",
   "pop rock"
  ],
+ "Axwell /\\ Ingrosso": [],
  "ayokay": [
   "electronic",
   "pop",
@@ -148,6 +203,7 @@
   "boy band",
   "teen pop"
  ],
+ "Baker Grace": [],
  "BANNERS": [
   "alternative rock",
   "indie rock"
@@ -165,11 +221,17 @@
   "indie rock",
   "bedroom pop"
  ],
+ "Bebe Rexha": [
+  "pop",
+  "electronic",
+  "singer-songwriter"
+ ],
  "Ben Platt": [
   "queer",
   "vocal",
   "lgbtqi"
  ],
+ "Ben Rodrigues": [],
  "BENEE": [
   "pop",
   "indie pop",
@@ -193,6 +255,7 @@
   "2-step",
   "2 tone"
  ],
+ "Bethel Music|Amanda Lindsey Cook": [],
  "Bethel Music|Kristene DiMarco": [],
  "Beyoncé": [
   "pop",
@@ -211,6 +274,11 @@
  "Billie Eilish": [
   "electropop",
   "alternative pop",
+  "pop"
+ ],
+ "Billy Joel": [
+  "piano rock",
+  "rock",
   "pop"
  ],
  "Black Eyed Peas": [
@@ -236,14 +304,43 @@
   "folk",
   "folktronica"
  ],
+ "boy pablo": [
+  "indie pop",
+  "indie rock",
+  "jangle pop"
+ ],
+ "Boyce Avenue": [
+  "alternative rock",
+  "pop rock",
+  "rock"
+ ],
+ "Braden Bales": [],
  "Brandon Lake": [
   "contemporary christian"
  ],
+ "Brasstracks": [
+  "electronic",
+  "hip hop",
+  "neo soul"
+ ],
  "Brenn!": [],
+ "Brenton Brown": [
+  "praise & worship"
+ ],
+ "Brian Doerksen": [
+  "singer-songwriter",
+  "praise & worship"
+ ],
  "Brian Houston": [
   "acoustic",
   "independent",
   "folk rock"
+ ],
+ "BriCie": [],
+ "Bridgit Mendler": [
+  "pop",
+  "soul",
+  "female vocals"
  ],
  "brillion.": [
   "downtempo",
@@ -261,6 +358,11 @@
  ],
  "Brooke + Boggs": [],
  "Brooke Ligertwood": [],
+ "Bruno Major": [
+  "pop",
+  "singer-songwriter",
+  "r&b"
+ ],
  "Bruno Mars": [
   "pop",
   "funk",
@@ -277,6 +379,7 @@
   "ccm",
   "contemporary christian"
  ],
+ "By The Tree": [],
  "BØRNS": [
   "pop",
   "ambient",
@@ -301,6 +404,7 @@
   "electropop",
   "female vocals"
  ],
+ "Capital City Music": [],
  "Cardi B": [
   "hip hop",
   "pop",
@@ -311,16 +415,28 @@
   "electropop",
   "synth-pop"
  ],
+ "Carmen Twillie": [],
  "Cash Cash": [
   "pop",
   "electronic",
   "dance"
  ],
+ "Casiio": [
+  "hip hop",
+  "lo-fi",
+  "lo-fi hip hop"
+ ],
+ "Cassette Tapes": [],
  "Cast of High School Musical: The Musical: The Series": [],
  "Casting Crowns": [
   "christian rock",
   "contemporary christian",
   "rock"
+ ],
+ "Chaislyn": [
+  "american idol",
+  "pop",
+  "twitch"
  ],
  "Chance Peña": [
   "indie pop",
@@ -347,14 +463,36 @@
   "soul",
   "contemporary r&b"
  ],
+ "Chase Cimala": [],
+ "Cheat Codes": [
+  "edm",
+  "electronic",
+  "pop"
+ ],
  "Chelsea Cutler": [
   "pop"
  ],
+ "Cher Lloyd": [
+  "pop",
+  "teen pop",
+  "pop rap"
+ ],
+ "Childish Gambino": [
+  "hip hop",
+  "funk",
+  "soul"
+ ],
  "Chloe George": [],
+ "Chris August": [],
  "Chris Brown": [
   "pop",
   "contemporary r&b",
   "dance"
+ ],
+ "Chris Mazuera": [
+  "lo-fi hip hop",
+  "instrumental hip hop",
+  "downtempo"
  ],
  "Chris McClarney": [
   "contemporary christian"
@@ -364,6 +502,7 @@
   "folk",
   "indie rock"
  ],
+ "Chris Rice": [],
  "Chris Tomlin": [
   "contemporary christian",
   "contemporary worship"
@@ -372,6 +511,7 @@
   "pop"
  ],
  "Christopher Jackson": [],
+ "Christy Nockels": [],
  "Citipointe Worship": [],
  "Citizens": [
   "rock",
@@ -403,6 +543,9 @@
   "indie rock",
   "rock and roll"
  ],
+ "Colton Dixon": [
+  "american idol"
+ ],
  "Common Gathering": [],
  "Company - Into the Woods (Motion Picture Cast)": [],
  "Conan Gray": [
@@ -417,6 +560,7 @@
   "pop",
   "r&b"
  ],
+ "Corey Harper": [],
  "Corey Hawkins": [],
  "Corinne Bailey Rae": [
   "soul",
@@ -430,8 +574,17 @@
   "contemporary christian"
  ],
  "Crush": [],
+ "Cyndi Lauper": [
+  "pop",
+  "rock",
+  "blues"
+ ],
  "Cynthia Erivo": [
   "soul"
+ ],
+ "DaBaby": [
+  "hip hop",
+  "southern hip hop"
  ],
  "Dan + Shay": [
   "country pop",
@@ -442,10 +595,22 @@
   "r&b",
   "contemporary r&b"
  ],
+ "Daniel Huttlestone": [],
+ "Daniel Powter": [
+  "pop",
+  "singer-songwriter",
+  "soul"
+ ],
  "Daniel Seavey": [
   "pop"
  ],
+ "Danny Gokey": [
+  "contemporary christian",
+  "american idol"
+ ],
  "Daphne Rubin-Vega": [],
+ "Darren Criss": [],
+ "Daveed Diggs": [],
  "David Crowder Band": [],
  "David Guetta": [
   "house",
@@ -459,6 +624,15 @@
   "synthpop",
   "electropop"
  ],
+ "Dayglow": [
+  "indie pop",
+  "bedroom pop"
+ ],
+ "Dean Lewis": [
+  "pop",
+  "dance",
+  "singer-songwriter"
+ ],
  "Deeper Heaven Music": [],
  "Del Water Gap": [
   "pop",
@@ -469,6 +643,12 @@
   "pop rock",
   "teen pop"
  ],
+ "Destiny's Child": [],
+ "Devin Kennedy": [
+  "devkennedymusic",
+  "devin",
+  "kennedy"
+ ],
  "Disclosure": [
   "house",
   "uk garage",
@@ -478,6 +658,11 @@
   "dance",
   "hip hop",
   "edm"
+ ],
+ "Djo": [
+  "indie pop",
+  "indie rock",
+  "neo-psychedelia"
  ],
  "DNCE": [],
  "Doechii": [
@@ -490,6 +675,20 @@
   "pop",
   "pop rap"
  ],
+ "Donny Osmond": [
+  "pop",
+  "classic pop and rock"
+ ],
+ "Dontcry": [
+  "hip hop",
+  "lo-fi",
+  "lo-fi hip hop"
+ ],
+ "Dove Cameron": [
+  "pop",
+  "alternative pop",
+  "teen pop"
+ ],
  "Dr. Dog": [
   "indie rock",
   "psychedelic rock",
@@ -500,15 +699,38 @@
   "r&b",
   "pop rap"
  ],
+ "DRAM": [
+  "hip hop",
+  "southern hip hop",
+  "pop rap"
+ ],
+ "drkmnd": [
+  "downtempo",
+  "instrumental",
+  "hip hop"
+ ],
+ "dryhope": [
+  "hip hop",
+  "chillwave",
+  "instrumental"
+ ],
  "Dua Lipa": [
   "pop",
   "dance-pop",
   "electropop"
  ],
+ "DVBBS": [
+  "electronic dance",
+  "electro house",
+  "edm"
+ ],
  "Dwell Songs": [],
  "Dylan Brady": [
   "edm",
   "noise pop"
+ ],
+ "Dylan Matthew": [
+  "queer"
  ],
  "Ed Sheeran": [
   "pop",
@@ -522,6 +744,12 @@
  ],
  "elijah woods": [
   "pop"
+ ],
+ "Ella Isaacson": [],
+ "Ella Mai": [
+  "pop",
+  "dance-pop",
+  "pop rap"
  ],
  "Ellie Goulding": [
   "electropop",
@@ -539,12 +767,26 @@
   "teen pop"
  ],
  "Emily Blunt": [],
+ "Emily Warren": [
+  "electropop"
+ ],
+ "Eminem": [
+  "hip hop",
+  "rap",
+  "detroit"
+ ],
  "Enfield": [],
+ "ENRA": [
+  "instrumental hip hop",
+  "lo-fi",
+  "hip hop"
+ ],
  "Enya": [
   "new age",
   "irish",
   "folk"
  ],
+ "Eric Chou": [],
  "Erik Nieder": [],
  "Ethos Church": [],
  "Evergreen": [],
@@ -552,6 +794,15 @@
   "kpop",
   "k-pop",
   "boy group"
+ ],
+ "Fall Out Boy": [
+  "pop punk",
+  "alternative rock",
+  "pop rock"
+ ],
+ "Fellowship Creative": [
+  "christian music",
+  "christian"
  ],
  "Fetty Wap": [
   "hip hop",
@@ -568,6 +819,11 @@
   "singer-songwriter",
   "vegan"
  ],
+ "Fitz and The Tantrums": [
+  "indie pop",
+  "pop",
+  "soul"
+ ],
  "Flo Rida": [
   "pop rap",
   "dance-pop",
@@ -578,9 +834,14 @@
   "bro-country",
   "pop"
  ],
+ "for KING & COUNTRY": [
+  "contemporary christian",
+  "christian rock"
+ ],
  "Forrest Nolan": [
   "pop"
  ],
+ "Forrest.": [],
  "Foster The People": [
   "pop",
   "indie pop",
@@ -590,12 +851,22 @@
   "contemporary christian",
   "gospel"
  ],
+ "Frank Ocean": [
+  "contemporary r&b",
+  "pop",
+  "r&b"
+ ],
  "Free Worship": [],
  "fun.": [
   "pop",
   "baroque pop",
   "indie pop"
  ],
+ "Gabrielle Aplin": [
+  "folk",
+  "indie folk"
+ ],
+ "Gaho": [],
  "Galantis": [
   "progressive house",
   "edm",
@@ -606,16 +877,25 @@
   "worship",
   "praise"
  ],
+ "Giveon": [],
  "Gizel Jiménez": [],
+ "Glades": [],
  "Glee Cast": [
   "pop",
   "clean up",
   "cast"
  ],
+ "Grace Grundy": [
+  "pop",
+  "singer-songwriter"
+ ],
  "Gracie Abrams": [
   "pop",
   "folk pop",
   "singer-songwriter"
+ ],
+ "Greg Sykes": [
+  "fixme"
  ],
  "Gregory Alan Isakov": [
   "indie folk",
@@ -623,16 +903,30 @@
   "contemporary folk"
  ],
  "grentperez": [],
+ "GROUPLOVE": [
+  "indie pop",
+  "rock",
+  "pop"
+ ],
  "Gryffin": [
   "electronic",
   "dance-pop",
   "pop"
  ],
  "Gungor": [],
+ "Gym Class Heroes": [
+  "hip hop",
+  "dance-pop",
+  "pop rap"
+ ],
  "Hailee Steinfeld": [
   "synthpop",
   "pop",
   "electropop"
+ ],
+ "Haley Reinhart": [
+  "american idol",
+  "soul"
  ],
  "Halsey": [
   "pop",
@@ -654,6 +948,13 @@
   "singer-songwriter",
   "indie folk"
  ],
+ "He Is We": [
+  "pop",
+  "indie rock",
+  "indie pop"
+ ],
+ "Hearts & Colors": [],
+ "Helen J Shen": [],
  "High School Musical Cast": [],
  "Highlands Worship": [],
  "Hillsong Chapel": [],
@@ -679,6 +980,11 @@
   "soul",
   "synth-pop"
  ],
+ "Hoogway": [
+  "lo-fi hip hop",
+  "downtempo",
+  "hip hop"
+ ],
  "Hot Chelle Rae": [
   "pop",
   "electropop",
@@ -686,6 +992,11 @@
  ],
  "Housefires": [
   "pop"
+ ],
+ "Howie Day": [
+  "indie rock",
+  "pop rock",
+  "rock"
  ],
  "Hozier": [
   "soul",
@@ -702,9 +1013,24 @@
  ],
  "Hymns of Grace": [],
  "I AM THEY": [],
+ "Icona Pop": [
+  "dance",
+  "synth-pop",
+  "euro house"
+ ],
  "Idina Menzel": [
   "pop",
   "musical"
+ ],
+ "Iggy Azalea": [
+  "hip hop",
+  "pop rap",
+  "trap"
+ ],
+ "iKON": [
+  "gothic rock",
+  "electronic",
+  "australian"
  ],
  "ILLENIUM": [
   "melodic dubstep",
@@ -716,12 +1042,33 @@
   "pop rock",
   "indie pop"
  ],
+ "In Real Life": [
+  "band",
+  "boyband",
+  "abc"
+ ],
+ "Ingrid Michaelson": [
+  "pop",
+  "singer-songwriter",
+  "indie pop"
+ ],
+ "Instrumental Christian Songs": [],
  "Integrity's Hosanna! Music": [
   "label as artist"
  ],
  "Iron Bell Music": [],
  "Isyana Sarasvati": [],
+ "IVE": [
+  "k-pop",
+  "girl group",
+  "4th gen k-pop"
+ ],
  "J.R.A.": [],
+ "Jack Harlow": [
+  "hip hop",
+  "english",
+  "rap"
+ ],
  "Jack Johnson": [
   "folk",
   "acoustic",
@@ -734,6 +1081,11 @@
  ],
  "Jake Miller": [
   "pop-rap"
+ ],
+ "Jake Owen": [
+  "contemporary country",
+  "rock",
+  "alternative rock"
  ],
  "Jake Scott": [
   "folk"
@@ -751,6 +1103,7 @@
   "pop"
  ],
  "jash chiu": [],
+ "Jason Chen": [],
  "Jason Derulo": [
   "pop",
   "r&b",
@@ -765,13 +1118,28 @@
   "pop",
   "singer/songwriter"
  ],
+ "Jason Ross": [
+  "trance",
+  "electronic"
+ ],
  "Jay Park": [
   "hip hop",
   "pop rap",
   "r&b"
  ],
+ "Jay Sean": [
+  "pop",
+  "electropop",
+  "contemporary r&b"
+ ],
  "Jeff Bernat": [
   "soul"
+ ],
+ "Jeff Goldblum": [],
+ "Jenna Raine": [
+  "alternative rock",
+  "singer-songwriter",
+  "indie rock"
  ],
  "JENNIE": [
   "k-pop",
@@ -782,6 +1150,11 @@
   "r&b",
   "pop",
   "soul"
+ ],
+ "Jeremih": [
+  "soul",
+  "contemporary r&b",
+  "pop rap"
  ],
  "Jeremy Camp": [
   "christian",
@@ -798,10 +1171,31 @@
   "indie pop",
   "singer-songwriter"
  ],
+ "Jesse Barrera": [],
+ "Jesse McCartney": [
+  "teen pop",
+  "american",
+  "pop"
+ ],
+ "Jessi": [
+  "k-pop",
+  "hip hop",
+  "pop rap"
+ ],
+ "Jessica Darrow": [
+  "pop",
+  "comedy",
+  "stage & screen"
+ ],
  "Jessie J": [
   "pop",
   "soul",
   "r&b"
+ ],
+ "Jessie Reyez": [
+  "r&b",
+  "contemporary r&b",
+  "swing"
  ],
  "Jesus Culture": [
   "christian rock",
@@ -813,11 +1207,18 @@
   "instrumental hip hop",
   "hip hop"
  ],
+ "joan": [],
+ "Joel Adams": [],
  "John K": [],
  "John Legend": [
   "soul",
   "neo soul",
   "r&b"
+ ],
+ "John Mark McMillan": [
+  "christian",
+  "worship",
+  "the medicine"
  ],
  "John Mayer": [
   "blues rock",
@@ -834,6 +1235,7 @@
   "classical",
   "composer"
  ],
+ "Johnny Balik": [],
  "Johnny Stimson": [],
  "Joji": [
   "lo-fi hip hop",
@@ -848,6 +1250,7 @@
  "Jon Foreman": [
   "singer-songwriter"
  ],
+ "Jon McLaughlin": [],
  "Jonah Kagen": [
   "country"
  ],
@@ -871,12 +1274,23 @@
   "dance-pop"
  ],
  "Jordy Searcy": [],
+ "JORI SJÖROOS": [],
  "Joseph O'Brien": [],
  "Joseph Vincent": [],
  "Joshua Bassett": [
   "pop",
   "soundtracks",
   "teen pop"
+ ],
+ "Journey": [
+  "rock",
+  "hard rock",
+  "arena rock"
+ ],
+ "JP Cooper": [
+  "pop",
+  "funk",
+  "soul"
  ],
  "JP Saxe": [
   "pop",
@@ -888,11 +1302,14 @@
   "emo rap",
   "rap"
  ],
+ "Jule Vera": [],
  "Julia Michaels": [
   "pop",
   "female vocals"
  ],
+ "Julia Sheer": [],
  "Julie and the Phantoms Cast": [],
+ "JUNNY": [],
  "Justin Bieber": [
   "pop",
   "teen pop",
@@ -917,6 +1334,7 @@
  "Kari Jobe": [
   "contemporary christian"
  ],
+ "Karmin": [],
  "Katherine Ho": [],
  "KATSEYE": [
   "pop",
@@ -966,6 +1384,16 @@
  "keshi": [
   "bedroom pop"
  ],
+ "Kevin Chung": [
+  "chill pop",
+  "upbeat",
+  "emotional"
+ ],
+ "khai dreams": [
+  "pop",
+  "indie pop",
+  "dream pop"
+ ],
  "Khalid": [
   "r&b",
   "contemporary r&b",
@@ -986,6 +1414,11 @@
   "rock",
   "indie rock"
  ],
+ "Krewella": [
+  "edm",
+  "trap edm",
+  "electronic dance"
+ ],
  "Kristen Bell": [
   "actress"
  ],
@@ -995,6 +1428,7 @@
   "hip hop",
   "chillwave"
  ],
+ "Kuwada": [],
  "Kygo": [
   "downtempo",
   "dance",
@@ -1012,6 +1446,11 @@
  ],
  "LANY": [
   "indie pop"
+ ],
+ "Larissa Lambert": [
+  "pop",
+  "dance",
+  "hip hop"
  ],
  "Laufey": [
   "jazz pop",
@@ -1045,8 +1484,19 @@
   "opm",
   "p-pop"
  ],
+ "Lebo M.": [],
+ "Lecrae": [
+  "hip hop",
+  "christian hip hop",
+  "hip-hop"
+ ],
  "Leeland": [
   "christian rock"
+ ],
+ "Leona Lewis": [
+  "pop",
+  "contemporary r&b",
+  "dance-pop"
  ],
  "Leslie Grace": [
   "latin",
@@ -1054,6 +1504,11 @@
   "bachata"
  ],
  "Leslie Odom Jr.": [],
+ "less.people": [
+  "lo-fi hip hop",
+  "hip hop",
+  "instrumental hip hop"
+ ],
  "Lewis Capaldi": [
   "pop",
   "singer-songwriter",
@@ -1062,6 +1517,14 @@
  "Liang Lawrence": [
   "indie pop",
   "indie folk"
+ ],
+ "Lights Follow": [
+  "pop"
+ ],
+ "Lil Dicky": [
+  "hip hop",
+  "comedy rap",
+  "comedy"
  ],
  "Lil Mosey": [
   "trap",
@@ -1072,7 +1535,13 @@
   "queer",
   "gen z"
  ],
+ "Lil Peep": [
+  "cloud rap",
+  "emo",
+  "emo-trap"
+ ],
  "Lin-Manuel Miranda": [],
+ "Lincoln Brewster": [],
  "Little Mix": [
   "pop",
   "teen pop",
@@ -1087,6 +1556,11 @@
   "singer-songwriter",
   "indie pop",
   "indie folk"
+ ],
+ "Logic": [
+  "hip hop",
+  "pop rap",
+  "east coast hip hop"
  ],
  "Loote": [
   "pop"
@@ -1108,6 +1582,7 @@
   "future bass",
   "electronic"
  ],
+ "Louis Tomlinson": [],
  "Lukas Graham": [
   "pop",
   "soul",
@@ -1135,6 +1610,10 @@
   "pop rap",
   "conscious hip hop"
  ],
+ "Macklemore & Ryan Lewis": [
+  "hip hop",
+  "pop rap"
+ ],
  "Maisie Peters": [
   "pop",
   "singer-songwriter",
@@ -1149,6 +1628,7 @@
   "hip hop",
   "r&b"
  ],
+ "Marcos Brunet": [],
  "Maren Morris": [
   "country",
   "country pop",
@@ -1187,6 +1667,9 @@
  "Matt Redman": [
   "contemporary christian"
  ],
+ "Matthew Mole": [
+  "pop"
+ ],
  "Matthew West": [
   "contemporary christian",
   "pop",
@@ -1213,6 +1696,11 @@
   "alternative rock"
  ],
  "Meryl Streep": [],
+ "mgk": [
+  "hip hop",
+  "pop punk",
+  "english"
+ ],
  "Michael Bublé": [
   "jazz",
   "pop",
@@ -1224,6 +1712,7 @@
   "dance-pop",
   "disco"
  ],
+ "Michael Park": [],
  "Michael W. Smith": [
   "contemporary christian",
   "rock",
@@ -1234,7 +1723,14 @@
   "contemporary gospel",
   "contemporary r&b"
  ],
+ "MICO": [],
+ "Migos": [
+  "hip hop",
+  "southern hip hop",
+  "trap"
+ ],
  "Mike Faist": [],
+ "Mike Perry": [],
  "Miley Cyrus": [
   "party in the usa"
  ],
@@ -1242,13 +1738,32 @@
   "pop",
   "hip hop"
  ],
+ "Mokita": [
+  "electronic",
+  "progressive house"
+ ],
  "Mon Rovîa": [
   "folk"
+ ],
+ "Mondo Loops": [
+  "downtempo",
+  "hip hop",
+  "lo-fi"
+ ],
+ "Monma": [
+  "lo-fi hip hop",
+  "hip hop",
+  "instrumental hip hop"
  ],
  "MONSTA X": [
   "k-pop",
   "boy band",
   "boy group"
+ ],
+ "Morgan Wallen": [
+  "country",
+  "country pop",
+  "2020s"
  ],
  "Mosaic MSC": [
   "contemporary christian",
@@ -1267,11 +1782,32 @@
  "Music Travel Love": [
   "pop"
  ],
+ "Na Band": [],
+ "Natasha Bedingfield": [
+  "pop",
+  "english",
+  "british"
+ ],
+ "NCT 127": [
+  "k-pop",
+  "boy band",
+  "boy group"
+ ],
  "Ne-Yo": [],
  "NEEDTOBREATHE": [
   "southern rock",
   "christian rock",
   "rock"
+ ],
+ "Neil Diamond": [
+  "singer-songwriter",
+  "pop",
+  "soft rock"
+ ],
+ "Nelly": [
+  "hip hop",
+  "southern hip hop",
+  "pop rap"
  ],
  "Neon Trees": [
   "indie",
@@ -1296,6 +1832,7 @@
  "Niall Horan": [
   "pop"
  ],
+ "Nic D": [],
  "Nick Jonas": [
   "pop"
  ],
@@ -1308,6 +1845,11 @@
   "pop",
   "teen pop"
  ],
+ "Nico & Vinz": [
+  "afrobeat",
+  "rhythm and blues",
+  "hip hop"
+ ],
  "Nico Segal": [],
  "Nightly": [
   "alternative"
@@ -1317,22 +1859,61 @@
   "indonesia",
   "singer-sonwriter"
  ],
+ "Nina Nesbitt": [
+  "rock",
+  "pop",
+  "singer-songwriter"
+ ],
+ "No Spirit": [
+  "hip hop",
+  "lo-fi",
+  "lo-fi hip hop"
+ ],
  "Noah Kahan": [
   "pop",
   "folk pop",
   "folk"
  ],
+ "Noah Reid": [],
  "Noah Rinker": [],
  "North Point Worship": [
   "ccm",
   "worship"
  ],
  "Norton Hall Band": [],
+ "NOTD": [
+  "pop",
+  "future bass",
+  "melodic house"
+ ],
+ "Nothingtosay": [
+  "downtempo",
+  "instrumental",
+  "hip hop"
+ ],
+ "OBB": [],
+ "ODESZA": [
+  "electronic",
+  "chillwave",
+  "future bass"
+ ],
  "Of Monsters and Men": [
   "indie rock",
   "indie",
   "folk"
  ],
+ "Oh Wonder": [
+  "electronic",
+  "pop",
+  "indie pop"
+ ],
+ "Okieriete Onaodowan": [],
+ "Olga Merediz": [
+  "classical",
+  "pop",
+  "show/musical"
+ ],
+ "Olivia Belli": [],
  "Olivia Dean": [
   "pop soul",
   "neo soul",
@@ -1342,6 +1923,11 @@
   "pop",
   "pop rock",
   "pop punk"
+ ],
+ "Omar Apollo": [
+  "queer",
+  "r&b",
+  "alternative r&b"
  ],
  "One Direction": [
   "pop",
@@ -1357,6 +1943,8 @@
   "alternative rock"
  ],
  "Onething": [],
+ "Onething Live": [],
+ "onve": [],
  "Original Broadway Cast of Hamilton": [],
  "Owl City": [
   "pop",
@@ -1368,12 +1956,27 @@
   "pop rock",
   "dance-pop"
  ],
+ "Pandrezz": [
+  "instrumental",
+  "hip hop",
+  "instrumental hip hop"
+ ],
  "Panic! At The Disco": [
   "pop punk",
   "pop rock",
   "power pop"
  ],
  "Parachute": [],
+ "Paramore": [
+  "pop rock",
+  "rock",
+  "pop punk"
+ ],
+ "Passenger": [
+  "indie folk",
+  "folk",
+  "singer-songwriter"
+ ],
  "Passion": [
   "praise & worship",
   "christian"
@@ -1396,6 +1999,7 @@
   "vocal"
  ],
  "People & Songs": [],
+ "Peter Dinklage": [],
  "Phil Collins": [
   "soft rock",
   "rock",
@@ -1419,6 +2023,10 @@
  "Pink Sweat$": [
   "pop",
   "r&b"
+ ],
+ "Pinkfong": [
+  "children's music",
+  "pop"
  ],
  "Pitbull": [
   "dance-pop",
@@ -1447,6 +2055,11 @@
   "rap"
  ],
  "PUBLIC": [],
+ "Purrple Cat": [
+  "chillwave",
+  "downtempo",
+  "chillout"
+ ],
  "Queen": [
   "rock",
   "glam rock",
@@ -1456,6 +2069,9 @@
  "Quinn XCII": [
   "electropop"
  ],
+ "R. City": [
+  "hip hop"
+ ],
  "R3HAB": [
   "house",
   "progressive house",
@@ -1464,6 +2080,14 @@
  "Rachel Bay Jones": [],
  "Rachel Platten": [
   "pop"
+ ],
+ "Raffi": [
+  "children's music"
+ ],
+ "Rascal Flatts": [
+  "country",
+  "contemporary country",
+  "country pop"
  ],
  "Ravyn Lenae": [
   "pop",
@@ -1505,10 +2129,16 @@
   "pop rap",
   "trap"
  ],
+ "Ricky Rosen": [],
  "Rihanna": [
   "pop",
   "r&b",
   "dance-pop"
+ ],
+ "Rita Ora": [
+  "pop",
+  "electropop",
+  "contemporary r&b"
  ],
  "Ritt Momney": [
   "indie rock",
@@ -1516,21 +2146,40 @@
   "pop"
  ],
  "River Valley Worship": [],
+ "Robin Bennich": [],
  "ROLE MODEL": [
   "pop"
+ ],
+ "Rosario Dawson": [],
+ "Royel Otis": [
+  "pop",
+  "indie rock",
+  "aussie rock"
+ ],
+ "Rudimental": [
+  "drum and bass",
+  "deep house",
+  "liquid funk"
  ],
  "Ruel": [
   "pop"
  ],
+ "Rumi": [],
  "Russ": [
   "hip hop",
   "alternative r&b"
+ ],
+ "Ruth B.": [
+  "pop",
+  "singer-songwriter",
+  "soul"
  ],
  "Ryan Beatty": [
   "pop",
   "queer",
   "r&b"
  ],
+ "Ryan Gosling": [],
  "Sabrina Carpenter": [
   "pop",
   "electropop",
@@ -1543,6 +2192,11 @@
  ],
  "Saja Boys": [
   "fictional group"
+ ],
+ "Salt Of The Sound": [
+  "electronic",
+  "ambient",
+  "christian"
  ],
  "Sam Fender": [
   "indie rock",
@@ -1564,14 +2218,44 @@
   "electronic",
   "edm"
  ],
+ "Sanctus Real": [
+  "alternative rock",
+  "contemporary christian",
+  "christian rock"
+ ],
  "Sandra McCracken": [
   "contemporary christian"
  ],
+ "Sara Bareilles": [
+  "pop",
+  "classic pop and rock",
+  "soft rock"
+ ],
  "Sarah Cothran": [],
+ "Sarah McLachlan": [
+  "rock",
+  "pop",
+  "adult contemporary"
+ ],
  "Sarcastic Sounds": [
   "downtempo",
   "instrumental",
   "hip hop"
+ ],
+ "Sasha Alex Sloan": [
+  "pop",
+  "indie pop",
+  "rock"
+ ],
+ "Saweetie": [
+  "hip hop",
+  "pop rap",
+  "trap"
+ ],
+ "Seal": [
+  "soul",
+  "pop",
+  "british"
  ],
  "Sean Kingston": [
   "pop",
@@ -1587,10 +2271,26 @@
   "dance-pop",
   "electropop"
  ],
+ "Selena Gomez & The Scene": [
+  "pop",
+  "electropop",
+  "dance-pop"
+ ],
+ "SEU Worship": [],
  "Seven Lions": [
   "dubstep",
   "melodic dubstep",
   "progressive house"
+ ],
+ "SEVENTEEN": [
+  "k-pop",
+  "boy band",
+  "boy group"
+ ],
+ "Shakira": [
+  "pop",
+  "latin pop",
+  "pop rock"
  ],
  "Shane & Shane": [],
  "Shawn Mendes": [
@@ -1598,30 +2298,61 @@
   "pop rock",
   "english"
  ],
+ "Shout Praises Kids": [],
+ "shy martin": [],
  "Sia": [
   "pop",
   "electropop",
   "indie pop"
  ],
+ "Sidewalk Prophets": [],
  "SIENNA SPIRO": [
   "pop soul",
   "singer-songwriter",
   "adult contemporary"
+ ],
+ "siopaolo": [],
+ "Skrillex": [
+  "brostep",
+  "dubstep",
+  "electronic"
  ],
  "SLANDER": [
   "dubstep",
   "electronic",
   "pop"
  ],
+ "slchld": [
+  "alternative r&b"
+ ],
+ "Smash Mouth": [
+  "ska punk",
+  "alternative rock",
+  "pop rock"
+ ],
  "Snakehips": [
   "electronic",
   "pop",
   "hip hop"
  ],
+ "Snoh Aalegra": [
+  "soul",
+  "alternative r&b",
+  "trip hop"
+ ],
  "Snow Patrol": [
   "alternative rock",
   "indie rock",
   "pop rock"
+ ],
+ "Social House": [
+  "pop",
+  "r&b"
+ ],
+ "softy": [
+  "instrumental",
+  "hip hop",
+  "lo-fi"
  ],
  "Sojourn": [],
  "sombr": [
@@ -1629,10 +2360,16 @@
   "pop rock",
   "alternative rock"
  ],
+ "Sonny Wern": [],
  "Sovereign Grace Music": [
   "worship",
   "rock and indie",
   "christian contemporary"
+ ],
+ "Spencer Hunt": [
+  "downtempo",
+  "instrumental",
+  "hip hop"
  ],
  "Stacey Ryan": [],
  "Starfield": [
@@ -1641,6 +2378,7 @@
  "Stephanie Beatriz": [
   "pop"
  ],
+ "Stephen Puth": [],
  "Stephen Sanchez": [
   "pop",
   "jangle pop",
@@ -1656,6 +2394,24 @@
   "house",
   "electro house"
  ],
+ "Steve Lacy": [
+  "jazz",
+  "avant-garde jazz",
+  "free jazz"
+ ],
+ "Steven Curtis Chapman": [
+  "contemporary christian",
+  "christian",
+  "country"
+ ],
+ "Straight No Chaser": [
+  "a cappella"
+ ],
+ "Stray Kids": [
+  "k-pop",
+  "boy group",
+  "boy band"
+ ],
  "Strings And Heart": [
   "rock",
   "christian rock",
@@ -1669,6 +2425,7 @@
  "Surfaces": [
   "pop"
  ],
+ "Suriel Hess": [],
  "Swedish House Mafia": [
   "house",
   "electro house",
@@ -1682,6 +2439,17 @@
  ],
  "Tai Verdes": [
   "pop"
+ ],
+ "Taio Cruz": [
+  "pop",
+  "electropop",
+  "dance-pop"
+ ],
+ "Take Me To Your Best Friends House": [],
+ "takeo": [
+  "downtempo",
+  "instrumental",
+  "hip hop"
  ],
  "Tate McRae": [
   "pop",
@@ -1698,6 +2466,7 @@
   "country pop"
  ],
  "Tenth Avenue North": [],
+ "Thayne Jasperson": [],
  "THE ANXIETY": [],
  "The Backseat Lovers": [
   "rock",
@@ -1713,6 +2482,11 @@
   "fictitious artist",
   "fictitious-artist",
   "fictional artist"
+ ],
+ "The Beatles": [
+  "rock",
+  "pop",
+  "pop rock"
  ],
  "The Belonging Co": [
   "contemporary christian"
@@ -1731,10 +2505,18 @@
   "alternative rock",
   "pop"
  ],
+ "The Gray Havens": [
+  "contemporary christian"
+ ],
  "The Kid LAROI": [
   "hip hop",
   "emo rap",
   "pop rap"
+ ],
+ "The Killers": [
+  "alternative rock",
+  "indie rock",
+  "pop rock"
  ],
  "The Lumineers": [
   "americana",
@@ -1747,6 +2529,11 @@
   "folk rock",
   "indie"
  ],
+ "The Piano Guys": [
+  "classical crossover",
+  "classical",
+  "easy listening"
+ ],
  "The Porter's Gate": [],
  "The Script": [
   "rock",
@@ -1754,6 +2541,12 @@
   "pop rock"
  ],
  "The Sing Team": [],
+ "The Tokens": [
+  "doo-wop",
+  "pop",
+  "psychedelic pop"
+ ],
+ "The Treblemakers": [],
  "The Vamps": [
   "pop"
  ],
@@ -1763,15 +2556,31 @@
   "alternative r&b"
  ],
  "The Worship Initiative": [],
+ "The ZOE Group": [],
+ "They Might Be Giants (For Kids)": [],
+ "Thomas Day": [],
  "Thomas Rhett": [
   "country",
   "contemporary country",
   "country pop"
  ],
+ "Tiffany Young": [
+  "k-pop"
+ ],
+ "Tight Fit": [
+  "uk",
+  "british",
+  "pop"
+ ],
  "Tim Hughes": [
   "contemporary christian",
   "praise & worship",
   "priest"
+ ],
+ "Tiësto": [
+  "trance",
+  "electronic",
+  "dance"
  ],
  "TLC": [
   "pop",
@@ -1783,6 +2592,11 @@
   "christian rock",
   "christian hip hop"
  ],
+ "TOMORROW X TOGETHER": [
+  "k-pop",
+  "boy group",
+  "4th gen k-pop"
+ ],
  "Tori Kelly": [
   "soul",
   "pop",
@@ -1792,6 +2606,11 @@
   "electropop",
   "dance-pop",
   "female vocals"
+ ],
+ "Towerz": [
+  "lo-fi",
+  "lo-fi hip hop",
+  "electronic"
  ],
  "Train": [
   "pop",
@@ -1803,11 +2622,26 @@
   "pop rap",
   "hip hop"
  ],
+ "Travis Scott": [
+  "hip hop",
+  "trap",
+  "rap"
+ ],
+ "Tritonal": [
+  "electronic",
+  "progressive house",
+  "electro house"
+ ],
  "Troy": [],
  "Troye Sivan": [
   "pop",
   "queer",
   "electropop"
+ ],
+ "Twenty One Pilots": [
+  "alternative rock",
+  "indie pop",
+  "alternative rap"
  ],
  "TWICE": [
   "k-pop",
@@ -1832,6 +2666,7 @@
   "contemporary r&b",
   "pop"
  ],
+ "Valentina Ploy": [],
  "Valley": [
   "pop",
   "pop rock",
@@ -1849,10 +2684,30 @@
   "children's music"
  ],
  "Vertical Worship": [],
+ "Victorious Cast": [
+  "pop",
+  "pop rock",
+  "2010s"
+ ],
+ "Vineyard Music": [
+  "label as artist",
+  "praise & worship",
+  "group self-releases label"
+ ],
  "Vineyard Worship": [
   "label as artist"
  ],
+ "VOILÀ": [
+  "pop",
+  "new wave",
+  "future pop"
+ ],
  "Wafia": [],
+ "WALK THE MOON": [
+  "pop rock",
+  "indie rock",
+  "synth-pop"
+ ],
  "Wallows": [
   "alternative rock",
   "indie rock",
@@ -1872,6 +2727,11 @@
   "indie rock"
  ],
  "Westmont College Worship Team": [],
+ "Wham!": [
+  "pop",
+  "dance-pop",
+  "synth-pop"
+ ],
  "Whitney Houston": [
   "contemporary r&b",
   "pop",
@@ -1880,17 +2740,48 @@
  "Why Don't We": [],
  "Wicked Movie Cast": [],
  "Will Jay": [],
+ "Will Morrison": [],
  "Will Reagan": [],
+ "William Augusto": [],
+ "William Black": [
+  "future bass"
+ ],
  "Wingtip": [],
  "Winyah": [],
+ "Wiz Khalifa": [
+  "hip hop",
+  "pop rap",
+  "east coast hip hop"
+ ],
  "Worship Central": [],
  "Worship Circle": [],
  "Worship Pads": [],
+ "WYS": [
+  "instrumental",
+  "lo-fi hip hop",
+  "hip hop"
+ ],
  "XG": [
   "pop rap",
   "girl group",
   "k-pop"
  ],
+ "XXXTENTACION": [
+  "trap",
+  "hip hop",
+  "emo rap"
+ ],
+ "Yasumu": [
+  "hip hop",
+  "lo-fi",
+  "lo-fi hip hop"
+ ],
+ "YG": [
+  "hip hop",
+  "gangsta rap",
+  "west coast hip hop"
+ ],
+ "YOON MIRAE": [],
  "Zac Efron": [
   "rock",
   "pop rock"
@@ -1916,6 +2807,12 @@
   "electro house",
   "edm",
   "electronic"
+ ],
+ "Zekey": [],
+ "ZICO": [
+  "hip hop",
+  "pop rap",
+  "k-pop"
  ],
  "Ziv Zaifman": []
 }

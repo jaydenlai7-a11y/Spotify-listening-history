@@ -30,7 +30,7 @@ def esc(s):
 
 def fetch(req):
     for attempt in range(6):
-        wait = min(15 * 2 ** attempt, 120)
+        wait = min(10 * 2 ** attempt, 120)
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)

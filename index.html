@@ -85,6 +85,7 @@ h3{font-size:1rem;margin:14px 0 10px;font-family:"Bricolage Grotesque",sans-seri
 #mt{margin:0}#dbt{margin:0}#dbody .sub{margin:2px 0 12px}#dbody ol{margin-bottom:6px}
 .hm{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;overflow-x:auto;padding:2px 0 8px}
 .cell{all:unset;width:12px;height:12px;border-radius:3px;cursor:pointer}.hm i{width:12px;height:12px}
+[data-g]{cursor:pointer}li[data-g]:hover b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -114,7 +115,7 @@ h3{font-size:1rem;margin:14px 0 10px;font-family:"Bricolage Grotesque",sans-seri
 <section class="card" id="dt" hidden></section>
 <section class="card"><div class="tabs" id="tabs"></div><ol id="list"></ol></section>
 </div>
-<div id="dv" hidden><div class="tabs" id="dbt"></div><section class="card" id="dbody"></section></div>
+<div id="dv" hidden><section class="card ctl"><div class="grp"><small>Years (none selected = all time)</small><div class="chips" id="dyrs"></div></div><div class="grp"><small>Months (none selected = all months)</small><div class="chips" id="dmos"></div></div></section><div class="tabs" id="dbt"></div><section class="card" id="dbody"></section></div>
 </div>
 </main>
 
@@ -158,7 +159,7 @@ async function load(list){
     }
   }catch(e){st.textContent='Could not read a file: '+e.message;return}
   if(!R.y.length){st.textContent='No listening records found. Choose the zip, or the Streaming_History_Audio JSON files.';return}
-  const ys=[...new Set(R.y)].sort((a,b)=>a-b);YS=ys;LEN=null;DC=null;chips();
+  const ys=[...new Set(R.y)].sort((a,b)=>a-b);YS=ys;LEN=null;DC=null;DS=null;chips();
   st.textContent=`Loaded ${R.y.length.toLocaleString()} plays from ${files} files (${ys[0]}–${ys[ys.length-1]}). Add more files any time.`;
   $('#app').hidden=false;render();
 }
@@ -169,8 +170,9 @@ const fl=ms=>{const s=Math.round(ms/1e3);return Math.floor(s/60)+':'+String(s%60
 const fd=t=>new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
 const row=(r,b,s,v,w,at='',bar='')=>`<li ${at}><span class="r">${r}</span><div class="nm"><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}${bar}</div><div class="v">${v}<small>${w}</small></div></li>`;
 function chips(){
-  $('#yrs').innerHTML=YS.map(y=>`<button class="pill" aria-pressed="${sel.y.has(y)}" data-y="${y}">${y}</button>`).join('');
-  $('#mos').innerHTML=MN.map((x,i)=>`<button class="pill" aria-pressed="${sel.m.has(i)}" data-m="${i}">${x.slice(0,3)}</button>`).join('');
+  const y=YS.map(v=>`<button class="pill" aria-pressed="${sel.y.has(v)}" data-y="${v}">${v}</button>`).join(''),
+    m=MN.map((x,i)=>`<button class="pill" aria-pressed="${sel.m.has(i)}" data-m="${i}">${x.slice(0,3)}</button>`).join('');
+  $('#yrs').innerHTML=$('#dyrs').innerHTML=y;$('#mos').innerHTML=$('#dmos').innerHTML=m;
 }
 function lens(){ // the export has no track length, so use the longest single play of each track
   if(LEN)return;LEN=new Float64Array(N.t.length);
@@ -181,7 +183,7 @@ function render(){
   const c=$('#ct').value,pl=$('#by').value==='pl',n=+$('#n').value,min=$('#sk').checked?3e4:0,ys=sel.y,mm=sel.m;
   const S={},C={};for(const x in N){S[x]=new Float64Array(N[x].length);C[x]=new Float64Array(N[x].length)}
   const mode=ys.size===1?(mm.size===1?'d':'m'):'y',y1=[...ys][0],B=new Map(),len=R.y.length;
-  const ag=G.size?N.a.map(a=>{const g=a[1]?null:G.get(a[0]);return g&&g.length?g:null}):null,GS=new Map,GB=new Map;let kn=0;
+  const ag=G.size?N.a.map(a=>{const g=a[1]?null:G.get(a[0]);return g&&g.length?g:null}):null,GS=new Map,GB=new Map,GT=new Map;let kn=0;
   let tot=0,cnt=0;
   for(let i=0;i<len;i++){
     const ms=R.ms[i];
@@ -189,7 +191,7 @@ function render(){
     const p=ms/LEN[R.t[i]]||0;tot+=ms;cnt+=p;
     for(const x of ['t','a','l']){const j=R[x][i];if(j>=0){S[x][j]+=ms;C[x][j]+=p}}
     const b=mode==='y'?R.y[i]:mode==='m'?R.m[i]:R.d[i];B.set(b,(B.get(b)||0)+ms);
-    if(ag){const g=ag[R.a[i]];if(g){kn+=ms;const w=ms/g.length;let m=GB.get(b);if(!m)GB.set(b,m=new Map);for(const q of g){GS.set(q,(GS.get(q)||0)+w);m.set(q,(m.get(q)||0)+w)}}}
+    if(ag){const g=ag[R.a[i]];if(g){kn+=ms;if(gsel&&g.includes(gsel)){const e=GT.get(R.t[i])||[0,0];e[0]+=ms;e[1]+=p;GT.set(R.t[i],e)}const w=ms/g.length;let m=GB.get(b);if(!m)GB.set(b,m=new Map);for(const q of g){GS.set(q,(GS.get(q)||0)+w);m.set(q,(m.get(q)||0)+w)}}}
   }
   const top=x=>{const o=[];for(let i=0;i<S[x].length;i++)if(C[x][i]>0)o.push(i);return o.sort((p,q)=>pl?C[x][q]-C[x][p]:S[x][q]-S[x][p])};
   const T={t:top('t'),a:top('a'),l:top('l')};
@@ -221,7 +223,7 @@ function render(){
   ch.onclick=e=>{const b=e.target.closest('.bar');if(!b||mode==='d')return;
     const s=mode==='y'?sel.y:sel.m;s.clear();s.add(+b.dataset.k);chips();render();$('#ch').scrollIntoView({behavior:'smooth'})};
 
-  gcard(GS,GB,keys,mode,kn,tot,n);
+  gcard(GS,GB,keys,mode,kn,tot,n,GT);
   if(c==='p'&&tab==='l')tab='t';
   $('#tabs').innerHTML=['t','l','a'].filter(x=>!(x==='l'&&c==='p')).map(x=>`<button aria-pressed="${tab===x}" data-x="${x}">${esc(many[ix[x]])}</button>`).join('');
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.x;render()}};
@@ -257,15 +259,15 @@ ${x==='t'?'':`<h3>Top tracks</h3><ol>${tp}</ol>`}`;
 }
 
 for(const s of ['#ct','#by','#n','#sk'])$(s).addEventListener('change',render);
-const tog=(set,v)=>{set.has(v)?set.delete(v):set.add(v);chips();render()};
-$('#yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)tog(sel.y,+b.dataset.y)});
-$('#mos').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)tog(sel.m,+b.dataset.m)});
+const tog=(set,v)=>{set.has(v)?set.delete(v):set.add(v);chips();render();if(!$('#dv').hidden)disc()};
+for(const q of ['#yrs','#dyrs'])$(q).addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)tog(sel.y,+b.dataset.y)});
+for(const q of ['#mos','#dmos'])$(q).addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)tog(sel.m,+b.dataset.m)});
 const go=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;const r=e.target.closest('[data-j]');if(r)show(r.dataset.x,+r.dataset.j)};
 for(const s of ['#hero','#list','#dt']){$(s).addEventListener('click',go);$(s).addEventListener('keydown',go)}
 $('#dt').addEventListener('click',e=>{if(e.target.id==='cl'){dt=null;detail()}});
-$('#rs').addEventListener('click',()=>{sel.y.clear();sel.m.clear();$('#ct').value='m';$('#by').value='ms';$('#n').value='10';$('#sk').checked=false;tab='t';dt=null;chips();showV('ov');if(R.y.length)render();scrollTo({top:0,behavior:'smooth'})});
+$('#rs').addEventListener('click',()=>{sel.y.clear();sel.m.clear();$('#ct').value='m';$('#by').value='ms';$('#n').value='10';$('#sk').checked=false;tab='t';dt=null;gsel=null;chips();showV('ov');if(R.y.length)render();scrollTo({top:0,behavior:'smooth'})});
 // ---- Genres: looked up once from MusicBrainz, saved in genres.json (artist name -> genres)
-let G=new Map,busy=false,GMSG='';
+let G=new Map,busy=false,GMSG='',gsel=null;
 const JUNK=/^(seen live|favou?rites?|albums i own)$/i,sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esq=s=>s.replace(/([+\-&|!(){}\[\]^"~*?:\\\/])/g,'\\$1');
 const paint=()=>{const e=$('#gs');if(e)e.textContent=GMSG};
@@ -318,13 +320,18 @@ async function dla(){ // ranked artist names covering ~90% of music listening ti
   paint();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all,null,1)],{type:'application/json'}));a.download='artists.json';a.click();
 }
-function gcard(GS,GB,keys,mode,kn,tot,n){
+function gcard(GS,GB,keys,mode,kn,tot,n,GT){
   const o=[...GS].sort((a,b)=>b[1]-a[1]);let h='<h2>Genres</h2>';
   if(!G.size)h+='<p class="sub">No genre data yet. Use Look up genres below.</p>';
   else if(!o.length)h+='<p class="sub">No genre data for this selection.</p>';
   else{
     h+=`<p class="sub">Known for ${tot?Math.round(kn/tot*100):0}% of listening time here. Each artist’s time is split across its top tags.</p><ol style="margin-top:12px">`
-      +o.slice(0,n).map((e,i)=>row(i+1,e[0],'',H(e[1]),Math.round(e[1]/kn*100)+'%','',`<div class="k"><i style="width:${e[1]/o[0][1]*100}%"></i></div>`)).join('')+'</ol>';
+      +o.slice(0,n).map((e,i)=>row(i+1,e[0],'',H(e[1]),Math.round(e[1]/kn*100)+'%',`tabindex="0" data-g="${esc(e[0])}"`,`<div class="k"><i style="width:${e[1]/o[0][1]*100}%"></i></div>`)).join('')+'</ol>';
+    if(gsel){
+      const pl=$('#by').value==='pl',t=[...GT].sort((a,b)=>pl?b[1][1]-a[1][1]:b[1][0]-a[1][0]).slice(0,n);
+      h+=`<div id="gp" class="dh" style="margin-top:16px"><h3 style="margin:0">Top songs in ${esc(gsel)}</h3><button class="pill" id="gx">Close</button></div><ol style="margin-top:10px">`
+        +(t.map((e,i)=>row(i+1,N.t[e[0]][0],N.t[e[0]][1],pl?fm(e[1][1])+' plays':H(e[1][0]),pl?H(e[1][0]):fm(e[1][1])+' plays')).join('')||'<li>No songs for this genre in this selection.</li>')+'</ol>';
+    }
     if(mode!=='d')h+=`<h3>Top genre by ${mode==='y'?'year':'month'}</h3><div class="dg">`+keys.map(k=>{
       const m=GB.get(k),t=m&&[...m].sort((a,b)=>b[1]-a[1])[0];
       return`<div><small>${mode==='m'?MN[k].slice(0,3):k}</small><b>${t?esc(t[0]):'—'}</b></div>`}).join('')+'</div>';
@@ -332,14 +339,18 @@ function gcard(GS,GB,keys,mode,kn,tot,n){
   h+=`<div class="tabs" style="margin:14px 0 6px"><button class="pill" id="gb">${busy?'Stop':'Look up genres'}</button><button class="pill" id="gd">Download genres.json</button><button class="pill" id="ga">Download artists.json</button></div><p class="sub" id="gs">${esc(GMSG)}</p>`;
   $('#gn').innerHTML=h;
 }
-$('#gn').addEventListener('click',e=>{if(e.target.id==='gb')lookup();if(e.target.id==='gd')dl();if(e.target.id==='ga')dla()});
+$('#gn').addEventListener('click',e=>{if(e.target.id==='gb')lookup();if(e.target.id==='gd')dl();if(e.target.id==='ga')dla();
+  if(e.target.id==='gx'){gsel=null;render();return}
+  const g=e.target.closest('[data-g]');if(g){gsel=gsel===g.dataset.g?null:g.dataset.g;render();const gp=$('#gp');if(gp)gp.scrollIntoView({behavior:'smooth',block:'nearest'})}});
 (async()=>{
   try{const r=await fetch('genres.json');if(r.ok)for(const[k,v]of Object.entries(await r.json()))G.set(k,v)}catch{}
   try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem('genres')||'{}')))if(!G.has(k))G.set(k,v)}catch{}
   if(R.y.length)render();
 })();
 // ---- Discover tab
-let DC=null,dsub='ob',obw=7,hy=0,hd=null;
+let DC=null,DS=null,dkey='',dsub='ob',obw=7,hy=0,hd=null;
+const selOn=()=>sel.y.size||sel.m.size,inSel=i=>(!sel.y.size||sel.y.has(R.y[i]))&&(!sel.m.size||sel.m.has(R.m[i]));
+const okT=t=>{const d=new Date(t);return(!sel.y.size||sel.y.has(d.getFullYear()))&&(!sel.m.size||sel.m.has(d.getMonth()))};
 const DAY=864e5,dn=i=>Date.UTC(R.y[i],R.m[i],R.d[i])/DAY;
 const dstr=n=>new Date(n*DAY).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -352,9 +363,9 @@ function runs(set){
   }
   rs.push(len);return{len:best,start:bs,rs,cur:len,end:a[a.length-1]};
 }
-function build(){
+function build(f){
   const ev=[],all=new Set,dayMs=new Map;let end=0;
-  for(let i=0;i<R.y.length;i++){const ms=R.ms[i],d=dn(i);if(R.ts[i]>end)end=R.ts[i];dayMs.set(d,(dayMs.get(d)||0)+ms);if(ms>=3e4){all.add(d);if(!R.k[i])ev.push(i)}}
+  for(let i=0;i<R.y.length;i++){if(!f(i))continue;const ms=R.ms[i],d=dn(i);if(R.ts[i]>end)end=R.ts[i];dayMs.set(d,(dayMs.get(d)||0)+ms);if(ms>=3e4){all.add(d);if(!R.k[i])ev.push(i)}}
   ev.sort((p,q)=>R.ts[p]-R.ts[q]);
   const tT=new Map,aT=new Map,tD=new Map,aD=new Map,lD=new Map;
   const push=(m,k,v)=>{let x=m.get(k);if(!x)m.set(k,x=[]);x.push(v)},add=(m,k,v)=>{let x=m.get(k);if(!x)m.set(k,x=new Set);x.add(v)};
@@ -363,7 +374,7 @@ function build(){
 }
 function obs(){
   const w=obw*DAY,res=[];
-  for(const [t,ts] of DC.tT){if(ts.length<3)continue;let b=0,best=0,at=0;
+  for(const [t,ts] of DS.tT){if(ts.length<3)continue;let b=0,best=0,at=0;
     for(let e=0;e<ts.length;e++){while(ts[e]-ts[b]>w)b++;if(e-b+1>best){best=e-b+1;at=ts[b]}}
     res.push([t,best,at])}
   res.sort((p,q)=>q[1]-p[1]);
@@ -371,9 +382,14 @@ function obs(){
     +ol(res.slice(0,15).map((e,i)=>row(i+1,N.t[e[0]][0],N.t[e[0]][1],e[1]+' plays','from '+fd(e[2]))));
 }
 function fallen(){
-  if(DC.fl)return DC.fl;
+  if(DS.fl)return DS.fl;
   const end=DC.end,cut=end-365*DAY,ay=new Map,yt=new Map,rec=new Map;let rt=0;
-  for(let i=0;i<R.y.length;i++){if(R.k[i])continue;const a=R.a[i],y=R.y[i],ms=R.ms[i];let o=ay.get(a);if(!o)ay.set(a,o={});o[y]=(o[y]||0)+ms;yt.set(y,(yt.get(y)||0)+ms);if(R.ts[i]>cut){rec.set(a,(rec.get(a)||0)+ms);rt+=ms}}
+  for(let i=0;i<R.y.length;i++){
+    if(R.k[i])continue;const a=R.a[i],y=R.y[i],ms=R.ms[i];
+    if(R.ts[i]>cut){rec.set(a,(rec.get(a)||0)+ms);rt+=ms}
+    if(!inSel(i))continue;
+    let o=ay.get(a);if(!o)ay.set(a,o={});o[y]=(o[y]||0)+ms;yt.set(y,(yt.get(y)||0)+ms);
+  }
   const out=[];
   for(const [a,o] of ay){
     let py=0,pm=0;for(const y in o)if(o[y]>pm){pm=o[y];py=+y}
@@ -383,23 +399,23 @@ function fallen(){
   }
   out.sort((p,q)=>q[1]-p[1]);out.length=Math.min(15,out.length);
   for(const e of out){let r=1;for(const [b,o] of ay)if(b!==e[0]&&(o[e[2]]||0)>e[3])r++;e[4]=r}
-  return DC.fl=out;
+  return DS.fl=out;
 }
 function forg(){
-  const f=fallen(),yy=DC.end-365*DAY,so=[],cb=[];
-  for(const [t,ts] of DC.tT)if(ts.length>=10&&ts[ts.length-1]<yy)so.push([t,ts.length,ts[ts.length-1]]);
+  const f=fallen(),yy=DC.end-365*DAY,so=[],cb=[],on=selOn();
+  for(const [t,ts] of DS.tT){const al=DC.tT.get(t);if(ts.length>=10&&al[al.length-1]<yy)so.push([t,ts.length,al[al.length-1]])}
   so.sort((p,q)=>q[1]-p[1]);
-  for(const [a,ts] of DC.aT){let g=0,ra=0;for(let k=10;k<ts.length;k++){const d=ts[k]-ts[k-1];if(d>=365*DAY&&ts[k]>yy&&d>g){g=d;ra=ts[k]}}if(g)cb.push([a,g,ra])}
+  for(const [a,ts] of DC.aT){let g=0,ra=0;for(let k=10;k<ts.length;k++){const d=ts[k]-ts[k-1];if(d>=365*DAY&&(on?okT(ts[k]):ts[k]>yy)&&d>g){g=d;ra=ts[k]}}if(g)cb.push([a,g,ra])}
   cb.sort((p,q)=>q[1]-p[1]);
-  return `<p class="sub">Compared with the end of your data (${fd(DC.end)}).</p><h3>Fallen favorites</h3><p class="sub">Artists that once took a big share of your listening and have faded. Needs at least 2 hours in their best year.</p>`
+  return `<p class="sub">“Faded” is measured against the end of your data (${fd(DC.end)}).${on?' Peaks and play counts use your selected years and months; comebacks are returns that happened in them.':''}</p><h3>Fallen favorites</h3><p class="sub">Artists that once took a big share of your listening and have faded. Needs at least 2 hours in their best year.</p>`
     +ol(f.map((e,i)=>row(i+1,N.a[e[0]][0],`Peak ${e[2]}: ${H(e[3])} (#${e[4]} that year) · first ${fd(e[5])}`,fd(e[6]),Math.round(e[7]).toLocaleString()+' days ago')))
     +`<h3>Forgotten songs</h3><p class="sub">Songs with 10+ plays that you haven’t played in over a year.</p>`
     +ol(so.slice(0,10).map((e,i)=>row(i+1,N.t[e[0]][0],N.t[e[0]][1],e[1]+' plays','last '+fd(e[2]))))
-    +`<h3>Comeback artists</h3><p class="sub">Artists you left for a year or more and recently returned to.</p>`
+    +`<h3>Comeback artists</h3><p class="sub">Artists you left for a year or more and then returned to.</p>`
     +ol(cb.slice(0,10).map((e,i)=>row(i+1,N.a[e[0]][0],'Away '+Math.round(e[1]/DAY).toLocaleString()+' days','back '+fd(e[2]),'')));
 }
 function strk(){
-  const {all,dayMs}=DC,r=runs(all);let gap=0,pd=null,hrs=0;
+  if(!DS.all.size)return'<p class="sub">No plays in this selection.</p>';const {all,dayMs}=DS,r=runs(all);let gap=0,pd=null,hrs=0;
   for(const d of [...all].sort((p,q)=>p-q)){if(pd!==null&&d-pd-1>gap)gap=d-pd-1;pd=d}
   const wk=new Array(7).fill(0),mo=new Array(12).fill(0);
   for(const [d,ms] of dayMs){const t=new Date(d*DAY);wk[t.getUTCDay()]+=ms;mo[t.getUTCMonth()]+=ms;if(ms>=36e5)hrs++}
@@ -407,9 +423,9 @@ function strk(){
   const st=[['Longest daily streak',r.len+' days',dstr(r.start)+' to '+dstr(r.start+r.len-1)],['Latest streak',r.cur+' days','ended '+dstr(r.end)],['Average streak',(r.rs.reduce((a,b)=>a+b,0)/r.rs.length).toFixed(1)+' days',r.rs.length+' streaks'],['Longest break',gap+' days','between listening days'],['Days over 1 hour',hrs.toLocaleString(),''],['Most active weekday',WD[mx(wk)],H(wk[mx(wk)])],['Most active month',MN[mx(mo)],H(mo[mx(mo)])]];
   const best=(m,nm,sb)=>{const o=[];for(const [k,v] of m){if(v.size<3)continue;const q=runs(v);if(q.len>=2)o.push([k,q.len,q.start])}
     o.sort((p,q)=>q[1]-p[1]);return ol(o.slice(0,3).map((e,i)=>row(i+1,nm(e[0]),sb(e[0]),e[1]+' days',dstr(e[2]))),'None yet.')};
-  const gD=new Map;if(G.size)for(const [a,days] of DC.aD){const g=G.get(N.a[a][0]);if(g)for(const q of g){let x=gD.get(q);if(!x)gD.set(q,x=new Set);for(const d of days)x.add(d)}}
-  const disc=new Set([...DC.aD.values()].map(s=>Math.min(...s))),dr=runs(disc);
-  const ys=[...new Set(R.y)].sort((p,q)=>p-q),y=ys.includes(hy)?hy:ys[ys.length-1],d0=Date.UTC(y,0,1)/DAY,d1=Date.UTC(y,11,31)/DAY;
+  const gD=new Map;if(G.size)for(const [a,days] of DS.aD){const g=G.get(N.a[a][0]);if(g)for(const q of g){let x=gD.get(q);if(!x)gD.set(q,x=new Set);for(const d of days)x.add(d)}}
+  const disc=new Set([...DS.aD.values()].map(s=>Math.min(...s))),dr=runs(disc);
+  const ys=[...new Set(R.y)].filter(v=>!sel.y.size||sel.y.has(v)).sort((p,q)=>p-q),y=ys.includes(hy)?hy:ys[ys.length-1],d0=Date.UTC(y,0,1)/DAY,d1=Date.UTC(y,11,31)/DAY;
   let mxd=1;for(let d=d0;d<=d1;d++)mxd=Math.max(mxd,dayMs.get(d)||0);
   let cells='<i></i>'.repeat(new Date(d0*DAY).getUTCDay());
   for(let d=d0;d<=d1;d++){const v=dayMs.get(d)||0;cells+=`<button class="cell" data-d="${d}" title="${dstr(d)}: ${H(v)}" style="${v?`background:var(--acc);opacity:${(.2+.8*Math.sqrt(v/mxd)).toFixed(2)}`:'background:var(--soft)'}${hd===d?';outline:2px solid var(--ink)':''}"></button>`}
@@ -420,13 +436,13 @@ function strk(){
     dd=`<h3>${dstr(hd)} · ${H(tot)}</h3>`+ol(tp(tm).map((e,i)=>row(i+1,N.t[e[0]][0],N.t[e[0]][1],H(e[1]),'')),'No plays.')+ol(tp(am).map((e,i)=>row(i+1,N.a[e[0]][0],'Artist',H(e[1]),'')),'')}
   return `<div class="dg" style="margin-top:0">${st.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>`
     +`<h3>Calendar</h3><div class="tabs">${ys.map(v=>`<button class="pill" aria-pressed="${v===y}" data-hy="${v}">${v}</button>`).join('')}</div><div class="hm">${cells}</div><p class="sub">Tap a day for its top songs and artists.</p>${dd}`
-    +`<h3>Song streaks</h3>${best(DC.tD,t=>N.t[t][0],t=>N.t[t][1])}<h3>Artist streaks</h3>${best(DC.aD,a=>N.a[a][0],()=>'')}<h3>Album streaks</h3>${best(DC.lD,l=>N.l[l][0],l=>N.l[l][1])}`
+    +`<h3>Song streaks</h3>${best(DS.tD,t=>N.t[t][0],t=>N.t[t][1])}<h3>Artist streaks</h3>${best(DS.aD,a=>N.a[a][0],()=>'')}<h3>Album streaks</h3>${best(DS.lD,l=>N.l[l][0],l=>N.l[l][1])}`
     +`<h3>Genre streaks</h3>${G.size?best(gD,q=>q,()=>''):'<p class="sub">Needs genre data.</p>'}<h3>Discovery streak</h3><p class="sub">Most consecutive days with a first-ever listen of a new artist: <b>${dr.len} days</b> (${dstr(dr.start)}).</p>`;
 }
 function recs(){
   if(!G.size)return'<p class="sub">Suggestions use your genre data. Build genres first (Overview, Genres card).</p>';
   const ms=new Map,pl=new Map,gw=new Map,df=new Map;let A=0,sw=0;
-  for(const i of DC.ev){const a=R.a[i];ms.set(a,(ms.get(a)||0)+R.ms[i]);pl.set(a,(pl.get(a)||0)+1)}
+  for(const i of DS.ev){const a=R.a[i];ms.set(a,(ms.get(a)||0)+R.ms[i]);pl.set(a,(pl.get(a)||0)+1)}
   const gs=a=>{const g=G.get(N.a[a][0]);return g&&g.length?g:null};
   for(const [a,t] of ms){const g=gs(a);if(!g)continue;A++;for(const q of g){df.set(q,(df.get(q)||0)+1);gw.set(q,(gw.get(q)||0)+t/g.length);sw+=t/g.length}}
   if(!A)return'<p class="sub">No genre data matches your artists yet.</p>';
@@ -442,9 +458,9 @@ function recs(){
     +ol(fallen().slice(0,8).map((e,i)=>row(i+1,N.a[e[0]][0],`Peaked in ${e[2]} (#${e[4]}); last played ${fd(e[6])}`,'','')));
 }
 function disc(){
-  if(!DC)DC=build();
+  if(!DC)DC=build(()=>true);const k=[...sel.y].sort()+'|'+[...sel.m].sort();if(!DS||k!==dkey){dkey=k;DS=selOn()?build(inSel):DC}
   $('#dbt').innerHTML=[['ob','Obsessions'],['fg','Forgotten'],['st','Streaks'],['rc','Suggestions']].map(x=>`<button aria-pressed="${dsub===x[0]}" data-s="${x[0]}">${x[1]}</button>`).join('');
-  try{$('#dbody').innerHTML={ob:obs,fg:forg,st:strk,rc:recs}[dsub]()}catch(e){$('#dbody').textContent='Something went wrong: '+e.message}
+  try{$('#dbody').innerHTML=(selOn()?`<p class="sub">Selection: ${esc(WHEN)}</p>`:'')+{ob:obs,fg:forg,st:strk,rc:recs}[dsub]()}catch(e){$('#dbody').textContent='Something went wrong: '+e.message}
 }
 function showV(v){$('#ov').hidden=v!=='ov';$('#dv').hidden=v!=='dv';for(const b of $('#mt').children)b.setAttribute('aria-pressed',b.dataset.v===v);if(v==='dv')disc()}
 $('#mt').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showV(b.dataset.v)});

@@ -123,6 +123,11 @@
   "dance-pop"
  ],
  "Amanda Seyfried": [],
+ "American Authors": [
+  "pop rock",
+  "indie rock",
+  "rock"
+ ],
  "Aminé": [
   "hip hop",
   "pop",
@@ -416,6 +421,11 @@
   "synth-pop"
  ],
  "Carmen Twillie": [],
+ "Carrie Underwood": [
+  "country",
+  "country pop",
+  "pop"
+ ],
  "Cash Cash": [
   "pop",
   "electronic",
@@ -521,6 +531,11 @@
  "CityAlight": [],
  "Claire Rosinkranz": [
   "pop"
+ ],
+ "Clean Bandit": [
+  "electronic",
+  "pop",
+  "house"
  ],
  "Clinton Kane": [
   "pop"
@@ -1074,6 +1089,11 @@
   "acoustic",
   "folk rock"
  ],
+ "Jack Ü": [
+  "edm",
+  "trap",
+  "future bass"
+ ],
  "Jacob Collier": [
   "jazz",
   "contemporary r&b",
@@ -1619,6 +1639,11 @@
   "singer-songwriter",
   "indie pop"
  ],
+ "Major Lazer": [
+  "dancehall",
+  "electronic",
+  "electropop"
+ ],
  "Mandy Moore": [
   "pop",
   "teen pop"
@@ -1731,6 +1756,11 @@
  ],
  "Mike Faist": [],
  "Mike Perry": [],
+ "Mike Posner": [
+  "pop",
+  "electropop",
+  "electronic"
+ ],
  "Miley Cyrus": [
   "party in the usa"
  ],
@@ -1788,6 +1818,7 @@
   "english",
   "british"
  ],
+ "Nathan Drake": [],
  "NCT 127": [
   "k-pop",
   "boy band",
@@ -2467,6 +2498,11 @@
  ],
  "Tenth Avenue North": [],
  "Thayne Jasperson": [],
+ "The 1975": [
+  "indie rock",
+  "pop rock",
+  "art pop"
+ ],
  "THE ANXIETY": [],
  "The Backseat Lovers": [
   "rock",
@@ -2652,6 +2688,9 @@
   "soul",
   "r&b",
   "hip hop"
+ ],
+ "United Pursuit": [
+  "contemporary christian"
  ],
  "UPPERROOM": [
   "christian",

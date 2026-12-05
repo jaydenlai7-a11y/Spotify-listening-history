@@ -1,6 +1,6 @@
 # Spotify Listening History Explorer
 
-Explore your Spotify listening history with interactive statistics, charts, artist rankings, track details, and genre breakdowns.
+Explore your Spotify listening history with interactive statistics, charts, artist rankings, track details, genre breakdowns, and discovery tools for finding patterns in your listening habits.
 
 ## Open the website
 
@@ -28,18 +28,21 @@ Spotify explains the contents of its data export in its official [Understanding 
 2. Select **Choose your zip or JSON files**.
 3. Choose the ZIP archive you downloaded from Spotify. You can also select individual Spotify `Streaming_History_Audio` or `Streaming_History_Video` JSON files.
 4. Wait for the website to finish reading the files. A status message will show how many plays and files were loaded.
-5. Explore your listening statistics. You can add more history files later; duplicate plays are filtered when files are loaded together.
+5. Explore the **Overview** and **Discover** tabs. You can add more history files later; duplicate plays are filtered when files are loaded together.
 
 **Tip:** For the most complete results, use the Extended streaming history ZIP rather than only the standard Account data export.
 
 ## Features
 
-### Listening overview
+### Overview
 
-- **Total time listened** — see your listening time in hours and minutes (and days for large totals).
-- **Estimated play count** — an estimate based on each track's longest recorded play.
-- **Unique tracks and artists/shows** — see how many distinct items appear in the selected data.
-- **Top song, album, and artist/show** — highlight the leading items for your current filters.
+The Overview tab summarizes your listening and lets you explore your most-played music.
+
+- **Listening summary** — total time listened, estimated play count, and counts of different songs and artists/shows.
+- **Top items** — your leading song, album, and artist/show for the current selection.
+- **Rankings** — browse songs, albums, and artists/shows, ranked by time listened or estimated play count.
+- **Activity chart** — view listening time by year, month, or day, depending on your date filters. Select a year or month bar to filter the view.
+- **Item details** — select a song, album, or artist to see first and last listened dates, total listening time, estimated plays, peak months and days, and top tracks for albums and artists/shows.
 
 ### Filters and rankings
 
@@ -47,21 +50,49 @@ Spotify explains the contents of its data export in its official [Understanding 
 - Choose **Music**, **Podcasts & video**, or **Everything**.
 - Rank lists by **Time listened** or **Play count**.
 - Show the top **5**, **10**, or **25** results.
-- Enable **Ignore plays under 30 s** to exclude very short plays from the overview, rankings, and chart.
+- Enable **Ignore plays under 30 s** to exclude very short plays from the Overview summary, rankings, chart, and genre analysis.
 
-### Listening activity chart
+### Discover
 
-- View listening time by **year**, **month**, or **day**, depending on the selected date filters.
-- Select a year or month bar to filter the data to that period.
+The Discover tab looks for patterns that are easy to miss in a normal top-listening chart. Its sections use the selected year and month filters.
 
-### Track, album, and artist details
+#### Obsessions
 
-Select an item in a top card or ranking to open its detail view. Depending on the item, details include:
+Find songs you replayed most intensely in a short period.
 
-- First and last recorded listening dates.
-- Total listening time and estimated plays.
-- Peak months and peak days.
-- Top tracks for an album or artist/show.
+- Ranks songs by their highest number of plays inside a rolling **24-hour**, **7-day**, or **30-day** window.
+- Shows when the most intense replay window began.
+- Requires at least three qualifying plays of a song.
+- Only plays lasting **30 seconds or more** count.
+
+#### Forgotten
+
+Find music and artists that have faded from your listening history, as well as artists you eventually returned to.
+
+- **Fallen favorites** — artists that once accounted for a large share of your listening but have since faded. An artist needs at least two hours of listening in their peak year to qualify.
+- **Forgotten songs** — songs with at least 10 recorded plays that have not been played in over a year.
+- **Comeback artists** — artists you returned to after a gap of at least a year. The return is shown when it falls within the selected date range.
+- The one-year comparisons are measured relative to the end of the loaded listening-history data, not necessarily today's date.
+
+#### Streaks
+
+Explore consistency and recurring patterns in your listening.
+
+- **Daily listening streaks** — longest and latest consecutive-day streaks, average streak length, and longest break between listening days.
+- **Listening habits** — number of days with more than one hour of listening, most active weekday, and most active month.
+- **Calendar heatmap** — browse listening activity by day and select a date to see its top songs and artists.
+- **Song, artist, album, and genre streaks** — find items or genres that appear on consecutive listening days.
+- **Discovery streak** — the longest run of consecutive days on which you first listened to a new artist.
+- Active listening days and Discover streak calculations use plays of at least 30 seconds. Genre streaks require genre data.
+
+#### Suggestions
+
+Get ideas based on artists already present in your listening history. Suggestions require genre data to be available.
+
+- **Hidden gems** — less-played artists (2–15 plays) that share genre tags with your most-listened music.
+- **Expand your taste** — less-played artists that combine familiar genre tags with less-common tags in your history.
+- **Revisit these** — artists whose listening has faded from a previous peak.
+- These are recommendations from your existing history, not brand-new artists from an external catalog. The app does not currently generate new-to-you artist recommendations.
 
 ### Genre breakdown
 
@@ -71,6 +102,7 @@ The **Genres** section estimates your listening by genre using artist tags from 
 - The lookup targets artists covering approximately **90% of your music listening time**.
 - Up to three available MusicBrainz tags are used for each artist. An artist's listening time is split evenly across those tags so the same listening time is not counted multiple times.
 - See your leading genres and the leading genre by year or month.
+- Select a genre to see the top songs associated with it.
 - **Download genres.json** saves the genre lookup data.
 - **Download artists.json** creates a ranked artist list for updating the repository's shared genre database.
 
@@ -99,7 +131,7 @@ The workflow adds missing artists to the existing genre database; it does not re
 
 - Spotify records the time played for each stream in milliseconds. The website adds those durations to calculate total listening time.
 - Spotify's export does not provide the actual full track length in the fields used by this tool. The displayed play count is therefore an **estimate**: each play's duration is divided by the longest single play recorded for that track.
-- The 30-second filter is optional and only changes the current analysis; it does not edit your Spotify export.
+- The Overview's **Ignore plays under 30 s** filter is optional and only changes the current analysis; it does not edit your Spotify export. Discover has its own 30-second qualifying-play rules.
 - Results reflect the files you load. If you only load part of your export, the statistics will only represent that portion.
 
 ## Links
